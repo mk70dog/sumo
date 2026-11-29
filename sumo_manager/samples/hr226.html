@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>見本 hr226:突っ張り・張り手の動き</title>
+<style>
+body{margin:0;background:#f3ead8;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;color:#2b2420}
+h1{font-size:18px;text-align:center;margin:12px 0 4px}
+p.n{font-size:13px;text-align:center;margin:0 10px 10px;line-height:1.6}
+.wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:0 8px 16px}
+.pan{background:#fff8ea;border:2px solid #c9a24a;border-radius:10px;padding:8px;width:min(46vw,420px);min-width:300px;box-sizing:border-box}
+.pan h2{font-size:15px;margin:2px 0 6px;text-align:center}
+.pan svg{width:100%;height:auto;display:block}
+.md{text-align:center;font-weight:bold;font-size:14px;height:22px;color:#b5361f}
+ul{font-size:12px;line-height:1.6;margin:6px 0 0;padding-left:1.2em}
+</style></head><body>
+<h1>見本 hr226:突っ張り・張り手の動き</h1>
+<p class="n">上から見た土俵です。左が今の動き、右が直した案です。左右の力士が押し合います。</p>
+<div class="wrap">
+ <div class="pan"><h2>今</h2><svg id="sa" viewBox="-105 -62 210 124"></svg><div class="md" id="ma"></div>
+  <ul><li>丸いこぶしで、まっすぐ速く打つ(1 秒に 4 発ほど)</li><li>当たるたびに黄色い星</li></ul></div>
+ <div class="pan"><h2>案</h2><svg id="sb" viewBox="-105 -62 210 124"></svg><div class="md" id="mb"></div>
+  <ul><li>手は<b>開いた手のひら</b>(上から見ると平たい板の形)</li><li><b>突っ張り</b>:相手の胸・肩を突き、当たったら一瞬押し込む。速さは 1 秒に 2〜3 発</li><li><b>ハズ押し</b>:両手を相手のわきの下にあてて、そろえて押す</li><li><b>張り手</b>:ときどき、外から弧を描いて相手の顔の横をはたく(パチンという白い線)</li><li>のど輪:片手を相手ののどに当てて押し上げる</li><li>黄色い星はやめ、当たりは短い白い線に</li></ul></div>
+</div>
+<script>
+const S=40,h=S/2;
+function rik(col){return '<g><g class="arms"><line class="a1" stroke="#c99a6a" stroke-width="7" stroke-linecap="round"/><line class="a2" stroke="#c99a6a" stroke-width="7" stroke-linecap="round"/>'+
+ '<g class="h1"></g><g class="h2"></g><g class="fx"></g></g><rect x="'+(-h)+'" y="'+(-h)+'" width="'+S+'" height="'+S+'" rx="4" fill="#f0c998" stroke="#5a3a1a" stroke-width="2"/>'+
+ '<rect x="'+(-h)+'" y="'+(-h)+'" width="'+(S*.28)+'" height="'+S+'" fill="'+col+'"/><ellipse cx="'+(h*.4)+'" rx="8" ry="7" fill="#2b2420"/><ellipse cx="'+(h*.15)+'" rx="5" ry="2.4" fill="#000"/></g>';}
+function stage(id){const sv=document.getElementById(id);sv.innerHTML='<circle r="300" fill="#e6c98f" stroke="#8a6a3a" stroke-width="6"/><line x1="-14" y1="-8" x2="-14" y2="8" stroke="#fff" stroke-width="3"/><line x1="14" y1="-8" x2="14" y2="8" stroke="#fff" stroke-width="3"/><g class="E">'+rik('#3a4a8a')+'</g><g class="W">'+rik('#8a2f2a')+'</g>';return sv;}
+/* 今の動き(本体の dhPose の oshi と同じ式) */
+function oldArms(t,dist){const r1=Math.max(0,Math.sin(t*14)),r2=Math.max(0,Math.sin(t*14+Math.PI));const L=Math.max(h+6,dist-h*.9);
+ return {h1:[h+6+r1*(L-h-6),-h*.45],h2:[h+6+r2*(L-h-6),h*.45],hit1:r1>.92,hit2:r2>.92,palm:0,md:'突っ張り'};}
+/* 案:突っ張り・ハズ押し・張り手・のど輪。t は秒 */
+function pulse(x){x=x-Math.floor(x);if(x<.2){const u=x/.2;return u*u*(3-2*u);}if(x<.42)return 1;if(x<.75){const u=(x-.42)/.33;return 1-u*u*(3-2*u);}return 0;}
+function newArms(t,dist,seed){const per=.75;/* 片手 0.75 秒ごと=両手で 1 秒に 2.7 発 */const seg=Math.floor(t/(per*2));const m=((seg*7+seed*3)%10);
+ const mode=m<5?'tsu':m<7?'hazu':m<9?'hari':'nodo';const x=t/per;const L=Math.max(h+6,dist-h*.95);
+ if(mode==='tsu'){const r1=pulse(x),r2=pulse(x+.5);return {h1:[h+6+r1*(L-h-6),-h*.4],h2:[h+6+r2*(L-h-6),h*.4],a1:0,a2:0,hit1:r1>.98&&(x%1)<.3,hit2:r2>.98&&((x+.5)%1)<.3,md:'突っ張り'};}
+ if(mode==='hazu'){const k=.85+.15*Math.sin(t*6);return {h1:[L*k,-h*.85],h2:[L*k,h*.85],a1:20,a2:-20,hit1:false,hit2:false,md:'ハズ押し'};}
+ if(mode==='nodo'){const k=.9+.1*Math.sin(t*5);return {h1:[L*k+6,-h*.05],h2:[h*.7,h*.8],a1:0,a2:0,hit1:false,hit2:false,md:'のど輪'};}
+ /* 張り手:片手を外へ引いてから、弧を描いて相手の顔の横をはたく */
+ const u=(t%(per*2))/(per*2);let w=u<.5?u/.5:u<.62?1:1-(u-.62)/.38;w=w*w*(3-2*w);
+ const P0=[h*.1,-h*1.5],C=[dist*.75,-h*2.1],P1=[dist-h*.55,-h*.45];const b=(a,c,d,k)=>(1-k)*(1-k)*a+2*(1-k)*k*c+k*k*d;
+ const hp=[b(P0[0],C[0],P1[0],w),b(P0[1],C[1],P1[1],w)];const tg=[2*(1-w)*(C[0]-P0[0])+2*w*(P1[0]-C[0]),2*(1-w)*(C[1]-P0[1])+2*w*(P1[1]-C[1])];
+ return {h1:hp,h2:[h*.8,h*.75],a1:Math.atan2(tg[1],tg[0])*180/Math.PI,a2:0,hit1:u>.48&&u<.64,hit2:false,md:'張り手',arc:1};}
+function palm(g,p,ang,hit){g.setAttribute('transform','translate('+p[0].toFixed(1)+','+p[1].toFixed(1)+') rotate('+ang.toFixed(0)+')');
+ g.innerHTML='<ellipse rx="3.6" ry="7.5" fill="'+(hit?'#ffe9c4':'#f0c998')+'" stroke="#5a3a1a" stroke-width="1.5"/><line x1="2.6" y1="-5" x2="2.6" y2="5" stroke="#5a3a1a" stroke-width=".8" opacity=".6"/>';}
+function fist(g,p,hit){g.setAttribute('transform','translate('+p[0].toFixed(1)+','+p[1].toFixed(1)+')');g.innerHTML='<circle r="5" fill="'+(hit?'#ffe14a':'#f0c998')+'" stroke="'+(hit?'#ff7a00':'#5a3a1a')+'" stroke-width="'+(hit?3:1.5)+'"/>';}
+function draw(sv,which,t,mdEl){const dist=58+6*Math.sin(t*.7);const sides=[['E',-1,0],['W',1,1]];let md='';
+ sides.forEach(([k,sg,i])=>{const g=sv.querySelector('.'+k);const x=sg*dist/2;g.setAttribute('transform','translate('+x+',0) rotate('+(sg<0?0:180)+')');
+  const A=which==='old'?oldArms(t+i*.5,dist):newArms(t+i*1.1,dist,i);if(i===0)md=A.md;
+  const a1=g.querySelector('.a1'),a2=g.querySelector('.a2');a1.setAttribute('x1',h*.3);a1.setAttribute('y1',-h*.75);a1.setAttribute('x2',A.h1[0]);a1.setAttribute('y2',A.h1[1]);a2.setAttribute('x1',h*.3);a2.setAttribute('y1',h*.75);a2.setAttribute('x2',A.h2[0]);a2.setAttribute('y2',A.h2[1]);
+  const fx=g.querySelector('.fx');
+  if(which==='old'){fist(g.querySelector('.h1'),A.h1,A.hit1);fist(g.querySelector('.h2'),A.h2,A.hit2);const hp=A.hit1?A.h1:A.hit2?A.h2:null;fx.innerHTML=hp?'<path d="M0,-11 L3,-3 L11,-3 L5,2 L8,10 L0,5 L-8,10 L-5,2 L-11,-3 L-3,-3Z" fill="#ffe14a" stroke="#ff7a00" stroke-width="1.5" transform="translate('+(hp[0]+9)+','+hp[1]+')"/>':'';}
+  else{palm(g.querySelector('.h1'),A.h1,A.a1,A.hit1);palm(g.querySelector('.h2'),A.h2,A.a2,A.hit2);const hp=A.hit1?A.h1:A.hit2?A.h2:null;
+   fx.innerHTML=hp?(A.arc?'<path d="M'+(hp[0]+4)+','+(hp[1]-10)+' q8,10 0,20" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M'+(hp[0]+9)+','+(hp[1]-7)+' q6,7 0,14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>':'<path d="M'+(hp[0]+6)+','+(hp[1]-6)+' l5,-3 M'+(hp[0]+7)+','+hp[1]+' l6,0 M'+(hp[0]+6)+','+(hp[1]+6)+' l5,3" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'):'';}
+ });mdEl.textContent=md;}
+const A=stage('sa'),B=stage('sb');const t0=performance.now();
+(function loop(ts){const t=(ts-t0)/1000;draw(A,'old',t,document.getElementById('ma'));draw(B,'new',t,document.getElementById('mb'));requestAnimationFrame(loop);})(t0);
+</script></body></html>
