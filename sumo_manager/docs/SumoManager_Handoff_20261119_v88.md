@@ -1,7 +1,7 @@
 # Grand Sumo Manager(旧名 Sumo Manager・相撲部屋物語)引き継ぎ資料
 
-作成日:2026-11-19(v227 で更新、2026-11-29)
-最新版:`sumo_manager_v227.html`(単一 HTML、外部ファイルなし。背景の錦絵と字体も中に入れてある。約 4.5MB)
+作成日:2026-11-19(v228 で更新、2026-11-29)
+最新版:`sumo_manager_v228.html`(単一 HTML、外部ファイルなし。背景の錦絵と字体も中に入れてある。約 4.5MB)
 前回の引き継ぎ:SumoManager_Handoff_20261119_v87.md(v96 時点)
 
 ---
@@ -255,6 +255,7 @@
 | v225 | 外国出身の力士の絵 2 組(v224 の外国出身 4 人のざんばら版・白い稽古まわし版。ダルマさんが Gemini で作った。依頼書 gemini_gaikoku_edit.txt) | `FACE.frz`・`FACE.frs`(data/face225.json)。外国出身も入門から 5〜9 場所はざんばら(`inZB` から外国出身の除外をやめた)→ 黒いまわし → 関取は白いまわし。同じ 4 人なので顔は変わらない。「初めての髷」の場面も出る。気になる点:ざんばら版の右上(モンゴル・重め)の髪が茶色(指示は黒)、白いまわし版の右下(ウクライナ)の腰に黒いまわしが少し残る。テスト:40 年 err 0、ui 3 サイズ、v224 の保存の引き継ぎ、`tests/fc224.py`・`tests/fc225.py`。`patches/patch228.py`・`fc228_ui.js` |
 | v226 | 幕下以下の力士の顔 76 枚(ダルマさんが Gemini で作った架空の人物。依頼書 gemini_makushita100.txt。初めの版は顔が似すぎたので、人の「型」・いちばん目立つ特徴・顔の向きを 1 人ずつ指定する版に作り直した) | 届いた 20 枚・80 人から後ろ姿の 4 人(元の番号 6・37・50・60)を除いた。髪で分けた:ざんばら 26(元の 20〜33・61・63〜69・72〜75)、ちょんまげ 50。`FACE.zb` 30 枚・`FACE.cm` 54 枚に。`genPic`:ざんばら=id%30、ちょんまげ=(id×7)%54。ざんばら → ちょんまげで別の顔に替わる(同じ人の 2 枚がない)。関取(4 枚)・外国出身は今のまま。実名で始めた直後、幕下以下 507 人に 75 種類の顔(`tests/fc226.py`)。テスト:40 年 err 0、ui 3 サイズ、v225 の保存の引き継ぎ。本体は約 13.6MB に。`patches/patch229.py`・`fc229_ui.js`・`data/face226.json` |
 | v227 | ちょんまげの顔 39 枚を追加(ダルマさんが Gemini で作った 2 回目の 11 枚。1 枚は前回と同じ絵〈IMG_2819〉、後ろ姿 1 人を除いた) | `FACE.cm` 93 枚。実名で始めた直後、幕下以下 507 人に 114 種類の顔。テスト:40 年 err 0、ui 3 サイズ、v226 の保存の引き継ぎ、`tests/fc226.py`。`patches/patch230.py`・`fc230_ui.js`・`data/face227.json` |
+| v228 | 突っ張り・張り手の動き(ダルマさん「張り手がボクシングに見えるので改良」→ 見本 hr226 →「実施」)と、スタッフ・タニマチ・後援会長・裏方の絵(ダルマさんが Gemini で作った架空の人物。依頼書 gemini_staff.txt) | **動き**(`dhPose`/`dhRik` を置換):手を丸いこぶしから開いた手のひら(楕円)に。押しの構えは 1.5 秒ごとに 突っ張り 6 割(片手 0.75 秒周期、当たって一瞬押し込む。前は 1 秒に約 4.5 発)・ハズ押し 2 割(両手をわきの下に)・張り手 2 割(片手を外へ引いて弧を描き顔の横へ。「張り手!」の札とパチンの白い弧)。当たりの黄色い星→短い白い線、手の黄色→薄い肌色。札「突っ張り炸裂!」→「突っ張り!」、凡例も直した。見本で見せたのど輪は入れていない(押しの動きが 3 種で十分なため)。**絵**(`data/staff228.json`、`patches/st231_ui.js`):経営の画面の後援会長・タニマチの札(職業で選ぶ:IT=若い社長、女将、病院=理事長、ほか=建設会社の社長/後援会長は 建設・旅館・酒造・ほか=会頭)、宴席・頼みごと・張り合い・ゴルフ・会長交代の出来事の札、マネージャー(名前で固定。女性の絵は未使用)、部屋の組織の「行司・呼出・床山」の札。世話人の絵は髷の直しが届いていないので未使用。テスト:40 年 err 0、evt101 bad/err 0、ui 3 サイズ、v227 の保存の引き継ぎ、`tests/hr228.py`。写真 `samples/hr228_bout.png`・`hr228_sp.png`。`patches/patch231.py` |
 
 保存データのキー:v141 は `sumoManager141`(v140 の `sumoManager140` も読む。v137 から保存は縮めた文字「LZ1:…」で、保存できたら前の版の保存を消す)。v43 は `sumoManager43`。読み込み時に `sumoManager42`・`sumoManager41`・`sumoManager40`・`sumoManager39`・`sumoManager38`・`sumoManager37`・`sumoManager36`・`sumoManager35`・`sumoManager34`・`sumoManager33`・`sumoManager32`・`sumoManager31`・`sumoManager30`・`sumoManager29`・`sumoManager28`・`sumoManager27`・`sumoManager26`・`sumoManager25`・`sumoManager24`・`sumoManager23`・`sumoManager22`・`sumoManager21`・`sumoManager20`・`sumoManager19`・`sumoManager18`・`sumoManager17`・`sumoManager16`・`sumoManager15`・`sumoManager14`・`sumoManager13`・`sumoManager12`・`sumoManager11` と `sumoHeyaMonogatari10`〜`2` から自動で引き継ぐ(`migrate()` で v2→…→v14 を順に変換。v12→v13 は `mig13`、v13→v14 は `mig14`、v14→v15 は `mig15`、v15→v16 は `mig16`、v16→v17 は `mig17`、v17→v18 は `mig18`、v18→v19・v19→v20・v20→v21・v21→v22・v22→v23・v23→v24・v24→v25 は版の番号だけ変える。v25→v26 は実名の力士に経歴を引くための元の四股名 `r.kk` を付ける。v26→v27・v27→v28・v28→v29・v29→v30・v30→v31・v31→v32・v32→v33・v33→v34・v34→v35・v35→v36・v36→v37・v37→v38・v38→v39・v39→v40・v40→v41・v41→v42・v42→v43 は版の番号だけ(v41 の施設は新しく始めたときだけ)(v32 の優勝同点・次点の記録は、これからの場所にだけ付く)。v29 の伸びしろの変更は、これから作られる力士にだけ効く)。起動時は `G.order` があるかだけを確かめる(版の番号では確かめない。次の版でも書き換え不要)。
 
