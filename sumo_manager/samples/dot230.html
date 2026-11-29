@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>見本 dot230:取組の動画をドット絵に(5 種類)</title>
+<style>
+body{margin:0;background:#f3ead8;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;color:#2b2420}
+h1{font-size:18px;text-align:center;margin:12px 0 4px}
+p.n{font-size:13px;text-align:center;margin:0 10px 10px;line-height:1.6}
+.wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:0 8px 16px}
+.pan{background:#fff8ea;border:2px solid #c9a24a;border-radius:10px;padding:8px;width:340px;box-sizing:border-box}
+.pan h2{font-size:15px;margin:2px 0 6px;text-align:center}
+canvas{width:100%;image-rendering:pixelated;image-rendering:crisp-edges;display:block;border-radius:4px}
+.md{text-align:center;font-weight:bold;font-size:13px;height:20px;color:#b5361f;margin-top:4px}
+.ds{font-size:12px;line-height:1.6;margin:4px 0 0}
+</style></head><body>
+<h1>見本 dot230:取組の動画をドット絵に</h1>
+<p class="n">今と同じ「上から見た土俵」のまま、絵をドットにした 5 案です。にらみ合い → ぶちかまし → 突っ張り・張り手 → 押し出し、をくり返します。</p>
+<div class="wrap" id="wrap"></div>
+<script>
+const STY=[
+ {id:'d1',name:'① ファミコン風',W:96,ds:'色は少なめ(16 色ほど)、太い黒のふち。昔のファミコンのスポーツゲームの雰囲気。',
+  pal:{bg:'#000',crowd:['#fc7460','#3cbcfc','#f8b800','#fcfcfc','#7c7c7c'],clay:'#c84c0c',clay2:'#ac7c00',straw:'#f8d878',line:'#fcfcfc',skin:'#fca044',skin2:'#c84c0c',mw:['#0058f8','#d82800'],hair:'#000',ol:'#000',fx:'#fcfcfc',hit:'#fcfcfc'},ol:1,shade:0,crowd:1},
+ {id:'d2',name:'② スーファミ風',W:128,ds:'色を増やして陰をつけた、なめらかなドット。土俵や客席も細かめ。',
+  pal:{bg:'#2a1e16',crowd:['#6a3a3a','#3a4a6a','#c9a24a','#e9e2d0','#4a5a3a','#2b2420','#8a8a8a'],clay:'#d8b070',clay2:'#b88a50',straw:'#a88a48',line:'#fff8ea',skin:'#f0c090',skin2:'#c88a60',mw:['#283c78','#7a1e1e'],hair:'#1a1410',ol:'#3a2414',fx:'#ffffff',hit:'#fff2c8'},ol:1,shade:1,crowd:1},
+ {id:'d3',name:'③ ゲームボーイ風',W:80,ds:'緑の 4 色だけ。いちばん粗く、かわいい。東西は まわしの濃さで見分ける。',
+  pal:{bg:'#0f380f',crowd:['#306230','#8bac0f','#0f380f'],clay:'#8bac0f',clay2:'#6c8c0c',straw:'#306230',line:'#9bbc0f',skin:'#9bbc0f',skin2:'#8bac0f',mw:['#0f380f','#306230'],hair:'#0f380f',ol:'#0f380f',fx:'#9bbc0f',hit:'#9bbc0f'},ol:1,shade:0,crowd:1},
+ {id:'d4',name:'④ 斜め見下ろし',W:120,ds:'少し斜めから見た土俵(楕円)。力士に高さと影がつき、ぶつかりや倒れが分かりやすい。',
+  pal:{bg:'#241a12',crowd:['#6a3a3a','#3a4a6a','#c9a24a','#e9e2d0','#2b2420'],clay:'#d8b070',clay2:'#b88a50',straw:'#a88a48',line:'#fff8ea',skin:'#f0c090',skin2:'#c88a60',mw:['#283c78','#7a1e1e'],hair:'#1a1410',ol:'#3a2414',fx:'#ffffff',hit:'#fff2c8'},ol:1,shade:1,crowd:1,iso:1},
+ {id:'d5',name:'⑤ 錦絵ドット',W:112,ds:'今のゲームの錦絵・金色に合わせた色。客席はなく、金の屋根の四隅の房(赤・青・白・黒)。',
+  pal:{bg:'#1a140c',crowd:[],clay:'#d9b87a',clay2:'#b8935a',straw:'#7a5a2a',line:'#fff8ea',skin:'#f3c99a',skin2:'#c9946a',mw:['#1d3a6a','#8a2020'],hair:'#141010',ol:'#141010',fx:'#ffe9a8',hit:'#ffe9a8',gold:'#c9a24a'},ol:1,shade:1,crowd:0,tassel:1}
+];
+function rnd(s){return ()=>{s=(s*1103515245+12345)>>>0;return (s>>>8)/16777216;};}
+function mk(st){const d=document.createElement('div');d.className='pan';d.innerHTML='<h2>'+st.name+'</h2><canvas width="'+st.W+'" height="'+st.W+'"></canvas><div class="md"></div><p class="ds">'+st.ds+'</p>';document.getElementById('wrap').appendChild(d);
+ const cv=d.querySelector('canvas'),c=cv.getContext('2d');c.imageSmoothingEnabled=false;return {st,c,md:d.querySelector('.md')};}
+function px(c,x,y,col,w,h){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),w||1,h||1);}
+function disc(c,cx,cy,r,col,sy){sy=sy||1;for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++)if(x*x+y*y<=r*r)px(c,cx+x,cy+y*sy,col);}
+function ring(c,cx,cy,r,col,sy){sy=sy||1;for(let a=0;a<360;a+=1){const t=a*Math.PI/180;px(c,cx+Math.cos(t)*r,cy+Math.sin(t)*r*sy,col);}}
+/* 動き:時間 t(0〜1)→ 東西の位置(土俵の半径を 1)と、姿勢 */
+function timeline(t){let d,cx=0,mode='tachi',hit=0,crash=0,fall=0,lab='にらみ合い';
+ if(t<.14){d=.42;lab='にらみ合い';}
+ else if(t<.2){const u=(t-.14)/.06;d=.42-(.42-.17)*u*u;mode='tachi';lab='立ち合い!';}
+ else if(t<.24){d=.17+.04*Math.sin(Math.PI*(t-.2)/.04);crash=1-(t-.2)/.04;lab='ぶちかまし!';mode='oshi';}
+ else if(t<.62){const u=(t-.24)/.38;d=.2;cx=-.25*Math.sin(u*Math.PI*1.5);mode='oshi';const ph=(t-.24)*40;const k=Math.floor(ph/6)%3;lab=k===1?'張り手!':'突っ張り!';hit=(ph%2)<.5?1:0;}
+ else if(t<.8){const u=(t-.62)/.18;d=.19;cx=-.25+u*1.0;mode='oshi';lab='押し出し!';hit=(t*40%2)<.5?1:0;}
+ else{const u=Math.min(1,(t-.8)/.1);d=.19+u*.12;cx=.75+u*.2;mode='out';fall=u;lab='押し出しで勝ち';}
+ return {E:[cx-d,0],W:[cx+d,0],mode,hit,crash,fall,lab,slap:lab==='張り手!'};}
+function crowd(o,cx,cy,R){const {c,st}=o;if(!st.crowd)return;const r=rnd(7);const W=st.W;for(let y=0;y<W;y+=3)for(let x=0;x<W;x+=3){const dx=x-cx,dy=(y-cy)/(st.iso?.62:1);if(Math.hypot(dx,dy)<R+7)continue;if(r()<.7){px(c,x,y,st.pal.crowd[Math.floor(r()*st.pal.crowd.length)],2,2);}}}
+function rik(o,x,y,dir,col,pose,t,isE){const {c,st}=o;const P=st.pal;const s=st.W/9.5;const h=s/2;const sy=st.iso?.62:1;const lift=st.iso?Math.round(s*.5):0;
+ if(st.iso)disc(c,x,y+2,Math.round(h*1.1),'rgba(0,0,0,.35)',.5);
+ c.save();c.translate(Math.round(x),Math.round(y-lift));const fall=pose.fall&&!isE;
+ // 体(上から見た四角を丸めた形)、ドットで描く
+ const ang=fall?dir+pose.fall*.5:dir;const ca=Math.cos(ang),sa=Math.sin(ang);
+ const P2=(u,v)=>[u*ca-v*sa,(u*sa+v*ca)*sy];
+ const fill=(u0,u1,v0,v1,col)=>{for(let u=u0;u<=u1;u+=.5)for(let v=v0;v<=v1;v+=.5){const q=P2(u,v);px(c,q[0],q[1],col);}};
+ // 腕(突っ張り:手のひらを伸ばす)
+ const ext=pose.mode==='oshi'?(pose.hit?1:.45):pose.mode==='tachi'?.2:.1;const rr=s*.9;
+ [[-1,isE?0:.5],[1,isE?.5:0]].forEach(([sd,off])=>{const e=pose.mode==='oshi'?Math.max(0,Math.sin((t*40+off*2)*Math.PI)):ext;const L=h+e*rr;
+   const slapArc=pose.slap&&sd<0;const vv=slapArc?sd*h*(1.3-e*.6):sd*h*.55;
+   const aw=Math.max(1.5,s*.16);for(let u=h*.3;u<=L;u+=.5){for(let w=-aw;w<=aw;w+=.5){const q=P2(u,vv+w);px(c,q[0],q[1],Math.abs(w)>aw-.6?P.ol:P.skin);}}
+   for(let u=0;u<=2;u+=.5)for(let w=-aw*1.6;w<=aw*1.6;w+=.5){const q=P2(L+u,vv+w);px(c,q[0],q[1],(u>1.6||Math.abs(w)>aw*1.6-.6)?P.ol:(e>.9?P.hit:P.skin));}
+   if(e>.95&&st.id!=='d3'){const fx=P2(L+4,vv);px(c,fx[0],fx[1]-3,P.fx,1,2);px(c,fx[0]+1,fx[1],P.fx,2,1);px(c,fx[0],fx[1]+2,P.fx,1,2);}});
+ if(st.ol)fill(-h-.5,h+.5,-h-.5,h+.5,P.ol);
+ fill(-h,h,-h,h,P.skin);if(st.shade)fill(-h,h,h*.45,h,P.skin2);
+ fill(-h,-h*.45,-h,h,col);// まわし(背中側)
+ // 頭とまげ
+ const hq=P2(h*.3,0);disc(c,hq[0],hq[1],Math.max(2,Math.round(s*.24)),P.hair,sy);const mq=P2(h*.05,0);disc(c,mq[0],mq[1],Math.max(1,Math.round(s*.1)),P.hair,sy);
+ c.restore();}
+function draw(o,t){const {c,st}=o;const P=st.pal,W=st.W;c.fillStyle=P.bg;c.fillRect(0,0,W,W);const cx=W/2,cy=W/2+(st.iso?4:0),R=Math.round(W*.36);const sy=st.iso?.62:1;
+ crowd(o,cx,cy,R);
+ // 土俵(四角の土台+俵の円)
+ for(let y=-R-6;y<=R+6;y++)for(let x=-R-6;x<=R+6;x++){const yy=y*sy;px(c,cx+x,cy+yy,((x*7+y*13)&31)?P.clay:P.clay2);}
+ for(let k=0;k<2;k++)ring(c,cx,cy,R-k,P.straw,sy);
+ px(c,cx-5,cy-3*sy,P.line,1,Math.max(2,Math.round(6*sy)));px(c,cx+4,cy-3*sy,P.line,1,Math.max(2,Math.round(6*sy)));
+ if(st.tassel){[['#c0392b',-1,-1],['#1f4e8a',1,-1],['#f2efe6',1,1],['#141010',-1,1]].forEach(([col,a,b])=>{px(c,cx+a*(R+8)-2,cy+b*(R+8)*sy-2,col,4,5);px(c,cx+a*(R+8)-1,cy+b*(R+8)*sy-4,st.pal.gold,2,2);});
+  for(let x=0;x<W;x+=2){px(c,x,1,st.pal.gold);px(c,x,W-2,st.pal.gold);px(c,1,x,st.pal.gold);px(c,W-2,x,st.pal.gold);}}
+ const p=timeline(t);const S=R;const E=[cx+p.E[0]*S,cy+p.E[1]*S*sy],Wp=[cx+p.W[0]*S,cy+p.W[1]*S*sy];
+ rik(o,E[0],E[1],0,P.mw[0],p,t,true);rik(o,Wp[0],Wp[1],Math.PI,P.mw[1],p,t,false);
+ if(p.crash>0){const mx=(E[0]+Wp[0])/2,my=(E[1]+Wp[1])/2;const r=Math.round(3+(1-p.crash)*8);ring(c,mx,my,r,P.fx,sy);for(let k=0;k<8;k++){const a=k/8*Math.PI*2;px(c,mx+Math.cos(a)*(r+3),my+Math.sin(a)*(r+3)*sy,P.fx,2,2);}}
+ o.md.textContent=p.lab;}
+const O=STY.map(mk);const t0=performance.now();
+(function loop(ts){const t=((ts-t0)/4200)%1;O.forEach(o=>draw(o,t));requestAnimationFrame(loop);})(t0);
+</script></body></html>
