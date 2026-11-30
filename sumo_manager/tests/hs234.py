@@ -16,7 +16,7 @@ with sync_playwright() as p:
         pg = b.new_page(viewport={'width': vw[0], 'height': vw[1]}); pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.goto('file://' + f); pg.wait_for_timeout(400)
         R[name] = pg.evaluate(SET); pg.wait_for_timeout(200)
-        pg.locator('#hsP').scroll_into_view_if_needed(); pg.wait_for_timeout(200)
+        pg.evaluate("typeof bsGo==='function'&&bsGo('hs')"); pg.locator('#hsP').scroll_into_view_if_needed(); pg.wait_for_timeout(200)
         R[name+'_cols'] = pg.evaluate("document.querySelectorAll('#hsP .hsb .col').length")
         pg.locator('#hsP').screenshot(path=f'{out}/hs234_board_{name}.png')
         pg.click('#hsP .hsdays b:nth-child(3)'); R[name+'_day3'] = pg.evaluate("document.querySelector('#hsP .hsdays b.on').textContent")
