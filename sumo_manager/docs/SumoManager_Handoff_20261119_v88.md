@@ -1,7 +1,7 @@
 # Grand Sumo Manager(旧名 Sumo Manager・相撲部屋物語)引き継ぎ資料
 
-作成日:2026-11-19(v274 で更新、2026-11-30)
-最新版:`sumo_manager_v274.html`(単一 HTML、外部ファイルなし。背景の錦絵と字体も中に入れてある。約 4.5MB)
+作成日:2026-11-19(v275 で更新、2026-11-30)
+最新版:`sumo_manager_v275.html`(単一 HTML、外部ファイルなし。背景の錦絵と字体も中に入れてある。約 4.5MB)
 前回の引き継ぎ:SumoManager_Handoff_20261119_v87.md(v96 時点)
 
 ---
@@ -302,6 +302,7 @@
 | v272 | 藤青雲・藤天晴の絵と、藤天晴 真逢輝の下の名前など(ダルマさん「藤青雲 龍輝」「藤天晴 真逢輝」) | `tools/restyle_bg.py`(NOENC=1 DT=150 DI=8)。藤天晴:新十両 2026-03・福崎 → 藤天晴(あみたの相撲ちゃんねる 2026-01-31)、読みは不明。藤青雲の下の名前は v262 から。40 年の自動プレイ エラー 0、画面 3 サイズ、v271 の保存データ引き継ぎ OK。`patches/patch275.py` |
 | v273 | 狼雅・生田目・三田の絵と、生田目 竜也・三田 大生の下の名前(ダルマさん) | `tools/restyle_bg.py`(NOENC=1 DT=150 DI=8)。下の名前の読みは不明(四股名の読みだけ)。生田目の絵の化粧廻しのローマ字「NABAYASU」はジェミニの書き違い。一覧 `samples/v270_273_pics.jpg`(v270〜v273 の 7 人)。40 年の自動プレイ エラー 0、画面 3 サイズ、v272 の保存データ引き継ぎ OK。`patches/patch276.py` |
 | v274 | 隆の勝・若ノ勝の絵と、若ノ勝 栄道の下の名前(ダルマさん) | `tools/restyle_bg.py`(NOENC=1 DT=150 DI=8。隆の勝は上 26 で元の枠の線を外した)。若ノ勝の読みは不明。40 年の自動プレイ エラー 0、画面 3 サイズ、v273 の保存データ引き継ぎ OK。`patches/patch277.py` |
+| v275 | 貴健斗の絵と、貴健斗 誠虎の下の名前(ダルマさん) | `tools/restyle_bg.py`(NOENC=1 DT=150 DI=8、左右 40〜545 で元の枠の線を外した)。読みは不明。40 年の自動プレイ エラー 0、画面 3 サイズ、v274 の保存データ引き継ぎ OK。`patches/patch278.py` |
 
 保存データのキー:v141 は `sumoManager141`(v140 の `sumoManager140` も読む。v137 から保存は縮めた文字「LZ1:…」で、保存できたら前の版の保存を消す)。v43 は `sumoManager43`。読み込み時に `sumoManager42`・`sumoManager41`・`sumoManager40`・`sumoManager39`・`sumoManager38`・`sumoManager37`・`sumoManager36`・`sumoManager35`・`sumoManager34`・`sumoManager33`・`sumoManager32`・`sumoManager31`・`sumoManager30`・`sumoManager29`・`sumoManager28`・`sumoManager27`・`sumoManager26`・`sumoManager25`・`sumoManager24`・`sumoManager23`・`sumoManager22`・`sumoManager21`・`sumoManager20`・`sumoManager19`・`sumoManager18`・`sumoManager17`・`sumoManager16`・`sumoManager15`・`sumoManager14`・`sumoManager13`・`sumoManager12`・`sumoManager11` と `sumoHeyaMonogatari10`〜`2` から自動で引き継ぐ(`migrate()` で v2→…→v14 を順に変換。v12→v13 は `mig13`、v13→v14 は `mig14`、v14→v15 は `mig15`、v15→v16 は `mig16`、v16→v17 は `mig17`、v17→v18 は `mig18`、v18→v19・v19→v20・v20→v21・v21→v22・v22→v23・v23→v24・v24→v25 は版の番号だけ変える。v25→v26 は実名の力士に経歴を引くための元の四股名 `r.kk` を付ける。v26→v27・v27→v28・v28→v29・v29→v30・v30→v31・v31→v32・v32→v33・v33→v34・v34→v35・v35→v36・v36→v37・v37→v38・v38→v39・v39→v40・v40→v41・v41→v42・v42→v43 は版の番号だけ(v41 の施設は新しく始めたときだけ)(v32 の優勝同点・次点の記録は、これからの場所にだけ付く)。v29 の伸びしろの変更は、これから作られる力士にだけ効く)。起動時は `G.order` があるかだけを確かめる(版の番号では確かめない。次の版でも書き換え不要)。
 
