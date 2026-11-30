@@ -1,7 +1,7 @@
 # Grand Sumo Manager(旧名 Sumo Manager・相撲部屋物語)引き継ぎ資料
 
-作成日:2026-11-19(v262 で更新、2026-11-30)
-最新版:`sumo_manager_v262.html`(単一 HTML、外部ファイルなし。背景の錦絵と字体も中に入れてある。約 4.5MB)
+作成日:2026-11-19(v263 で更新、2026-11-30)
+最新版:`sumo_manager_v263.html`(単一 HTML、外部ファイルなし。背景の錦絵と字体も中に入れてある。約 4.5MB)
 前回の引き継ぎ:SumoManager_Handoff_20261119_v87.md(v96 時点)
 
 ---
@@ -290,6 +290,7 @@
 | v260 | 力士の絵 20 枚(平戸海・佐田の海・西ノ龍・琴櫻・琴勝峰・琴栄峰・阿炎・朝乃山・朝紅龍・朝翠龍・朝白龍・輝・竜電・湘南乃海・大辻・白鷹山・豪ノ山・高安・明生・豊昇龍)。ダルマさんがジェミニで作った明るい紙の背景の絵を、ほかの関取に合わせた | `tools/restyle_bg.py 元 見本 出力 左 右 上 下 地平線 [sand]` で加工。追加した調整:環境変数 DT(輪郭線のしきい値、ジェミニの細い線は 140〜170)・DI(すき間をふさぐ太さ、6〜10)・NOENC=1(囲まれた明るい部分を背景にしない。化粧廻しの白い柄や綱が消えるとき)、元の絵の幅が広いときの切り詰め、頭の上を守る(上の帯で頭を消さない)、土俵のない絵は砂を作る(sand)。数字は絵ごとに `data/src/*_orig.jpg` を見て決めた(枠の内側は横 300 と縦 150/100 の明るさで探す)。元の絵と加工後は `data/src/`、一覧 `samples/v260_all.jpg`。ジェミニに渡す人のいない見本 `samples/gemini_style_base.png`(`tools/mkstylebase.py`。見本の関取の顔があるとジェミニがその顔で描いてしまう)。朝白龍の化粧廻しの字は「羽出山」に見えるがダルマさんの名前どおり。40 年の自動プレイ エラー 0、画面 3 サイズ、v259 の保存データ引き継ぎ OK。`patches/patch263.py` |
 | v261 | 天空海・大花竜・對馬洋の絵(ジェミニの絵を同じ加工。NOENC=1 DT=150 DI=8) | 對馬洋の絵は化粧廻しの字がジェミニの書き違いで「貴馬洋」になっていた(帯の「東京足立境川会」と字の形から對馬洋〈境川部屋〉と判断)。`data/portraits261.json`、`samples/v261_pics.jpg`。40 年の自動プレイ エラー 0、画面 3 サイズ、v260 の保存データ引き継ぎ OK。`patches/patch264.py` |
 | v262 | 力士の札に四股名の下の名前・読み・生年月日・新十両・新入幕・しこ名履歴(ダルマさん「名簿の実在の力士全員の下の名前を調べて入れる」「ここに追加する サンプル」→ 見本 nm1〜nm3 →「1」) | データ `data/rprof2026.txt`(四股名|下の名前|読み|生年月日|新十両|新入幕|しこ名履歴)を `RPROF` に。`showR` を包み、番付の下に「四股名 下の名前(読み)」、表に しこ名・新十両・新入幕、年齢の横に生年月日。データのない力士は今までどおり。本名は入れない(しこ名履歴の昔の名前は土俵名として残す)。今回の分:幕内 42 人(下の名前・生年月日=Fantasy Basho「Haru 2026 Rikishi Preview」、読みはローマ字からの書き起こしで推定をふくむ)、大の里の新十両・新入幕(Sportiva 2025-06-07)、對馬洋(協会の力士プロフィール)、天空海・大花竜(ダルマさん。大花竜の下の名前の読みは不明)。**残り**:十両・幕下以下の力士、幕内の新十両・新入幕・しこ名履歴。架空の力士への名前付けはまだ。見本 `tools/mknmsamples.py`。40 年の自動プレイ エラー 0、画面 3 サイズ、v261 の保存データ引き継ぎ OK。`patches/patch265.py` |
+| v263 | 東白龍の絵と、東白龍 雅士(とうはくりゅう まさひと)の下の名前など(ダルマさん「東白龍 雅士」) | 絵は `tools/restyle_bg.py`(NOENC=1 DT=150 DI=8)。データは `data/rprof2026.txt` に 1 行(生年月日 1996-04-17=sumowrestling.fandom、新十両 2021-01=日刊スポーツ 2020-11-25、しこ名履歴 白石 → 東白龍)。patch は RPROF を data から作り直す形(次からも同じ形で足せる)。**データ集めのメモ**:相撲データベースの日本語のページ `sumodb.sumogames.de/Rikishi.aspx?l=j&r=番号` に「四股名 下の名前(読み)」・生年月日・改名歴が載っている(本名の欄もあるので入れない)。40 年の自動プレイ エラー 0、画面 3 サイズ、v262 の保存データ引き継ぎ OK。`patches/patch266.py` |
 
 保存データのキー:v141 は `sumoManager141`(v140 の `sumoManager140` も読む。v137 から保存は縮めた文字「LZ1:…」で、保存できたら前の版の保存を消す)。v43 は `sumoManager43`。読み込み時に `sumoManager42`・`sumoManager41`・`sumoManager40`・`sumoManager39`・`sumoManager38`・`sumoManager37`・`sumoManager36`・`sumoManager35`・`sumoManager34`・`sumoManager33`・`sumoManager32`・`sumoManager31`・`sumoManager30`・`sumoManager29`・`sumoManager28`・`sumoManager27`・`sumoManager26`・`sumoManager25`・`sumoManager24`・`sumoManager23`・`sumoManager22`・`sumoManager21`・`sumoManager20`・`sumoManager19`・`sumoManager18`・`sumoManager17`・`sumoManager16`・`sumoManager15`・`sumoManager14`・`sumoManager13`・`sumoManager12`・`sumoManager11` と `sumoHeyaMonogatari10`〜`2` から自動で引き継ぐ(`migrate()` で v2→…→v14 を順に変換。v12→v13 は `mig13`、v13→v14 は `mig14`、v14→v15 は `mig15`、v15→v16 は `mig16`、v16→v17 は `mig17`、v17→v18 は `mig18`、v18→v19・v19→v20・v20→v21・v21→v22・v22→v23・v23→v24・v24→v25 は版の番号だけ変える。v25→v26 は実名の力士に経歴を引くための元の四股名 `r.kk` を付ける。v26→v27・v27→v28・v28→v29・v29→v30・v30→v31・v31→v32・v32→v33・v33→v34・v34→v35・v35→v36・v36→v37・v37→v38・v38→v39・v39→v40・v40→v41・v41→v42・v42→v43 は版の番号だけ(v41 の施設は新しく始めたときだけ)(v32 の優勝同点・次点の記録は、これからの場所にだけ付く)。v29 の伸びしろの変更は、これから作られる力士にだけ効く)。起動時は `G.order` があるかだけを確かめる(版の番号では確かめない。次の版でも書き換え不要)。
 
