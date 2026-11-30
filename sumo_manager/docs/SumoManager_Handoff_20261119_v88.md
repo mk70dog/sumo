@@ -1,7 +1,7 @@
 # Grand Sumo Manager(旧名 Sumo Manager・相撲部屋物語)引き継ぎ資料
 
-作成日:2026-11-19(v277 で更新、2026-12-01)
-最新版:`sumo_manager_v277.html`(単一 HTML、外部ファイルなし。背景の錦絵と字体も中に入れてある。約 4.5MB)
+作成日:2026-11-19(v278 で更新、2026-12-01)
+最新版:`sumo_manager_v278.html`(単一 HTML、外部ファイルなし。背景の錦絵と字体も中に入れてある。約 4.5MB)
 前回の引き継ぎ:SumoManager_Handoff_20261119_v87.md(v96 時点)
 
 ---
@@ -305,6 +305,7 @@
 | v275 | 貴健斗の絵と、貴健斗 誠虎の下の名前(ダルマさん) | `tools/restyle_bg.py`(NOENC=1 DT=150 DI=8、左右 40〜545 で元の枠の線を外した)。読みは不明。40 年の自動プレイ エラー 0、画面 3 サイズ、v274 の保存データ引き継ぎ OK。`patches/patch278.py` |
 | v276 | 獅司・若隆景の絵と、旭海雄 蓮の下の名前(ダルマさん) | `tools/restyle_bg.py`(NOENC=1 DT=150 DI=8)。旭海雄の絵(data/src/ 未保存、ダルマさんの絵)は化粧廻しに有名な漫画のキャラクターがそのまま描かれているので保留(公開ページに載るため。キャラクターを別の絵柄に変えてもらうか相談中)。**返事待ち**:絵のない力士の共通の絵の入れ替え(見本 `samples/gen276_compare.jpg`。いまの v193 の 4 枚をやめて、新しい 9 枚〈外国出身 4・日本 5、`data/src/gen276/*_r.png`〉を出身・年・体つきで出し分ける案)。40 年の自動プレイ エラー 0、画面 3 サイズ、v275 の保存データ引き継ぎ OK。`patches/patch279.py` |
 | v277 | 旭海雄の絵(ダルマさんがジェミニで化粧廻しの漫画のキャラクターを富士山・波・サッカーボールに描き直した絵) | `tools/restyle_bg.py`(NOENC=1 DT=150 DI=8)。これで名簿の関取は全員に絵がある。40 年の自動プレイ エラー 0、画面 3 サイズ、v276 の保存データ引き継ぎ OK。`patches/patch280.py` |
+| v278 | 絵のない力士の顔を新しい浮世絵風の 88 人に(ダルマさんが Gemini で作った架空の人物。依頼書 `docs/gemini_ukiyoe100.txt`〈`tools/mkgemini100.py`〉→「実施」) | 元の絵 `data/src/uk100/b*.jpg`(24 枚。同じ絵 2 枚を除いた)を 1 人ずつ `b??_?.png` に切り分け、背景は直さずに使う(紺の背景にする加工は肌の薄い人が背景と一緒に塗られたため)。`FACE2`(data/face278.json、対応 data/face278_map.json):cm=ちょんまげ 60 人を帯の幅で 細身・ふつう・太め の 3 組(体重 120 / 150kg で選ぶ)、sk=関取の白い稽古まわし 8、zb=ざんばら 4、fr=外国出身を地域別(mn モンゴル・ca 中央アジア・cau コーカサスとロシア・br 南米・eu 欧州・cn 東アジア・pac 太平洋と米国・me 中東)、frz=外国出身のざんばら。`genPic` を差し替え(`patches/fc281_ui.js`)。ざんばらだけ古い `FACE.zb`(30 枚)とまぜる。親方の絵(FACE.oy)は古いまま。実名で始めた直後、絵のない 507 人のうち新しい絵 457 人・古いざんばら 50 人。**残り**:ざんばらの追加(依頼書の第 2〜6 回はちょんまげで描かれた。「頭の上にまげを付けない」の 1 行を足して頼み直す)、親方(第 25 回)。40 年の自動プレイ エラー 0、画面 3 サイズ、v277 の保存データ引き継ぎ OK。`patches/patch281.py` |
 
 保存データのキー:v141 は `sumoManager141`(v140 の `sumoManager140` も読む。v137 から保存は縮めた文字「LZ1:…」で、保存できたら前の版の保存を消す)。v43 は `sumoManager43`。読み込み時に `sumoManager42`・`sumoManager41`・`sumoManager40`・`sumoManager39`・`sumoManager38`・`sumoManager37`・`sumoManager36`・`sumoManager35`・`sumoManager34`・`sumoManager33`・`sumoManager32`・`sumoManager31`・`sumoManager30`・`sumoManager29`・`sumoManager28`・`sumoManager27`・`sumoManager26`・`sumoManager25`・`sumoManager24`・`sumoManager23`・`sumoManager22`・`sumoManager21`・`sumoManager20`・`sumoManager19`・`sumoManager18`・`sumoManager17`・`sumoManager16`・`sumoManager15`・`sumoManager14`・`sumoManager13`・`sumoManager12`・`sumoManager11` と `sumoHeyaMonogatari10`〜`2` から自動で引き継ぐ(`migrate()` で v2→…→v14 を順に変換。v12→v13 は `mig13`、v13→v14 は `mig14`、v14→v15 は `mig15`、v15→v16 は `mig16`、v16→v17 は `mig17`、v17→v18 は `mig18`、v18→v19・v19→v20・v20→v21・v21→v22・v22→v23・v23→v24・v24→v25 は版の番号だけ変える。v25→v26 は実名の力士に経歴を引くための元の四股名 `r.kk` を付ける。v26→v27・v27→v28・v28→v29・v29→v30・v30→v31・v31→v32・v32→v33・v33→v34・v34→v35・v35→v36・v36→v37・v37→v38・v38→v39・v39→v40・v40→v41・v41→v42・v42→v43 は版の番号だけ(v41 の施設は新しく始めたときだけ)(v32 の優勝同点・次点の記録は、これからの場所にだけ付く)。v29 の伸びしろの変更は、これから作られる力士にだけ効く)。起動時は `G.order` があるかだけを確かめる(版の番号では確かめない。次の版でも書き換え不要)。
 
