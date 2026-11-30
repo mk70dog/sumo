@@ -1,7 +1,7 @@
 # Grand Sumo Manager(旧名 Sumo Manager・相撲部屋物語)引き継ぎ資料
 
-作成日:2026-11-19(v264 で更新、2026-11-30)
-最新版:`sumo_manager_v264.html`(単一 HTML、外部ファイルなし。背景の錦絵と字体も中に入れてある。約 4.5MB)
+作成日:2026-11-19(v265 で更新、2026-11-30)
+最新版:`sumo_manager_v265.html`(単一 HTML、外部ファイルなし。背景の錦絵と字体も中に入れてある。約 4.5MB)
 前回の引き継ぎ:SumoManager_Handoff_20261119_v87.md(v96 時点)
 
 ---
@@ -292,6 +292,7 @@
 | v262 | 力士の札に四股名の下の名前・読み・生年月日・新十両・新入幕・しこ名履歴(ダルマさん「名簿の実在の力士全員の下の名前を調べて入れる」「ここに追加する サンプル」→ 見本 nm1〜nm3 →「1」) | データ `data/rprof2026.txt`(四股名|下の名前|読み|生年月日|新十両|新入幕|しこ名履歴)を `RPROF` に。`showR` を包み、番付の下に「四股名 下の名前(読み)」、表に しこ名・新十両・新入幕、年齢の横に生年月日。データのない力士は今までどおり。本名は入れない(しこ名履歴の昔の名前は土俵名として残す)。今回の分:幕内 42 人(下の名前・生年月日=Fantasy Basho「Haru 2026 Rikishi Preview」、読みはローマ字からの書き起こしで推定をふくむ)、大の里の新十両・新入幕(Sportiva 2025-06-07)、對馬洋(協会の力士プロフィール)、天空海・大花竜(ダルマさん。大花竜の下の名前の読みは不明)。**残り**:十両・幕下以下の力士、幕内の新十両・新入幕・しこ名履歴。架空の力士への名前付けはまだ。見本 `tools/mknmsamples.py`。40 年の自動プレイ エラー 0、画面 3 サイズ、v261 の保存データ引き継ぎ OK。`patches/patch265.py` |
 | v263 | 東白龍の絵と、東白龍 雅士(とうはくりゅう まさひと)の下の名前など(ダルマさん「東白龍 雅士」) | 絵は `tools/restyle_bg.py`(NOENC=1 DT=150 DI=8)。データは `data/rprof2026.txt` に 1 行(生年月日 1996-04-17=sumowrestling.fandom、新十両 2021-01=日刊スポーツ 2020-11-25、しこ名履歴 白石 → 東白龍)。patch は RPROF を data から作り直す形(次からも同じ形で足せる)。**データ集めのメモ**:相撲データベースの日本語のページ `sumodb.sumogames.de/Rikishi.aspx?l=j&r=番号` に「四股名 下の名前(読み)」・生年月日・改名歴が載っている(本名の欄もあるので入れない)。40 年の自動プレイ エラー 0、画面 3 サイズ、v262 の保存データ引き継ぎ OK。`patches/patch266.py` |
 | v264 | 羽出山の絵と、羽出山 将(はつやま しょう)の下の名前など(ダルマさん「羽出山 将」)。欧勝海の読みを直した | 絵は `tools/restyle_bg.py`(NOENC=1 DT=150 DI=8、地平線 470。土俵が高い絵)。データ:生年月日 1999-11-05・新入幕 2026-01=Fantasy Basho、読み=日刊ゲンダイ 2026-03-08(四股名は本名と同じ「本名力士」)、新十両 2025-01 は推定。欧勝海の読み おうしょうみ → おうしょううみ(日刊ゲンダイ)。40 年の自動プレイ エラー 0、画面 3 サイズ、v263 の保存データ引き継ぎ OK。`patches/patch267.py` |
+| v265 | 出羽ノ龍・御嶽海・時疾風・正代の絵と、出羽ノ龍 和希の下の名前など(ダルマさん「出羽ノ龍 和希」「御嶽海 久司」「時疾風 秀喜」「正代 直也」) | 絵は `tools/restyle_bg.py`(NOENC=1 DT=150 DI=8)、一覧 `samples/v265_pics.jpg`。データ:出羽ノ龍 生年月日 2001-03-07=maezumou.com、新入幕 2026-11=共同通信 2026-10-26、新十両 2026-01 と読み「かずき」は推定。時疾風(新十両 2023-05・新入幕 2024-05・時栄 → 時疾風)・御嶽海(新十両 2015-07・新入幕 2015-11)=GOAL「大相撲最新番付一覧」。40 年の自動プレイ エラー 0、画面 3 サイズ、v264 の保存データ引き継ぎ OK。`patches/patch268.py` |
 
 保存データのキー:v141 は `sumoManager141`(v140 の `sumoManager140` も読む。v137 から保存は縮めた文字「LZ1:…」で、保存できたら前の版の保存を消す)。v43 は `sumoManager43`。読み込み時に `sumoManager42`・`sumoManager41`・`sumoManager40`・`sumoManager39`・`sumoManager38`・`sumoManager37`・`sumoManager36`・`sumoManager35`・`sumoManager34`・`sumoManager33`・`sumoManager32`・`sumoManager31`・`sumoManager30`・`sumoManager29`・`sumoManager28`・`sumoManager27`・`sumoManager26`・`sumoManager25`・`sumoManager24`・`sumoManager23`・`sumoManager22`・`sumoManager21`・`sumoManager20`・`sumoManager19`・`sumoManager18`・`sumoManager17`・`sumoManager16`・`sumoManager15`・`sumoManager14`・`sumoManager13`・`sumoManager12`・`sumoManager11` と `sumoHeyaMonogatari10`〜`2` から自動で引き継ぐ(`migrate()` で v2→…→v14 を順に変換。v12→v13 は `mig13`、v13→v14 は `mig14`、v14→v15 は `mig15`、v15→v16 は `mig16`、v16→v17 は `mig17`、v17→v18 は `mig18`、v18→v19・v19→v20・v20→v21・v21→v22・v22→v23・v23→v24・v24→v25 は版の番号だけ変える。v25→v26 は実名の力士に経歴を引くための元の四股名 `r.kk` を付ける。v26→v27・v27→v28・v28→v29・v29→v30・v30→v31・v31→v32・v32→v33・v33→v34・v34→v35・v35→v36・v36→v37・v37→v38・v38→v39・v39→v40・v40→v41・v41→v42・v42→v43 は版の番号だけ(v41 の施設は新しく始めたときだけ)(v32 の優勝同点・次点の記録は、これからの場所にだけ付く)。v29 の伸びしろの変更は、これから作られる力士にだけ効く)。起動時は `G.order` があるかだけを確かめる(版の番号では確かめない。次の版でも書き換え不要)。
 
