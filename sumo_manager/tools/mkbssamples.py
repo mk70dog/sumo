@@ -1,77 +1,63 @@
-# 本場所(場所中)の画面のスクロールを減らす見本 bs1〜bs3(ダルマさん「全体的に下にスクロールが多いので改良する」→「続ける」)
-# 本体を開いて伊勢ヶ濱部屋(弟子 32 人)で始め、初場所 5 日目終了まで進めて「本場所」画面を組み替え、写真を撮る。
+# 本場所の画面の見本:けがの知らせ kg1〜kg3/明日の一番(アドバイス)ad1〜ad3(ダルマさん「場所中 所属力士 所属注目力士 が怪我をしたことがわかりにくい 原因などもわかるように」
+# 「場所中の力士へのアドバイスなど色々わかりやすくできるようにする」→ 案 →「実施」)。勝ち目は本体の fight() を 300 回試して数える(見本の数字は実際の計算)。
 # usage: python3 tools/mkbssamples.py 本体.html 出力フォルダ
 from playwright.sync_api import sync_playwright
 import sys, os
-f = os.path.abspath(sys.argv[1]); out = sys.argv[2] if len(sys.argv) > 2 else 'samples'
-os.makedirs(out, exist_ok=True)
-CSS = """
-.bsx .bacc,.bacc{border:1px solid var(--line);border-radius:8px;background:var(--paper);margin:8px 0}
-.bacc>summary{cursor:pointer;list-style:none;padding:10px 14px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-.bacc>summary::-webkit-details-marker{display:none}
-.bacc>summary b{font-size:16px;color:var(--sumi)}.bacc>summary small{color:var(--mute);font-size:12px}
-.bacc>summary::after{content:'▼ ひらく';margin-left:auto;font-size:12px;color:var(--mute)}
-.bacc[open]>summary::after{content:'▲ たたむ'}
-.bacc>.pn{margin:0;border:none}.bacc>.pn>h2{display:none}
-.bl{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:4px;margin-top:6px}
-.br{display:grid;grid-template-columns:1fr 26px 1fr auto;gap:2px 8px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--washi2);cursor:pointer}
-.br.os{border-left:4px solid var(--kin)}
-.br .a{font-weight:700;color:var(--sumi)}.br .a small,.br .c small{display:block;font-weight:400;font-size:11px;color:var(--mute)}
-.br .c{text-align:right;font-weight:700;color:var(--sumi)}.br .v{color:var(--kin);text-align:center;font-weight:700}
-.br .p{grid-column:1/4;font-size:12px;color:var(--mute)}.br .p b{color:var(--kin);letter-spacing:2px}
-.br .x{font-size:11px;color:var(--mute);grid-row:1/3;grid-column:4}
-.br.op{border-color:var(--kin);box-shadow:inset 0 0 0 1px var(--kin)}
-.bopen{grid-column:1/-1}
-.btb{width:100%;border-collapse:collapse;margin-top:6px}
-.btb th{font-size:12px;color:var(--mute);text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);font-weight:400}
-.btb td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
-.btb .a{font-weight:700}.btb small{display:block;font-size:11px;color:var(--mute)}
-.btb .mk3{letter-spacing:2px;white-space:nowrap}
-.btb select{font-size:12px;padding:3px}
-.btb tr.os td:first-child{border-left:4px solid var(--kin)}
-.btb .dt{font-size:12px;padding:3px 8px}
-@media (max-width:760px){.bl{grid-template-columns:1fr}.btb .hs{display:none}
-.btb,.btb tbody{display:block}.btb tr:first-child{display:none}
-.btb tr{display:grid;grid-template-columns:1fr 18px 1fr;gap:2px 6px;padding:6px 0;border-bottom:1px solid var(--line)}
-.btb td{border:none;padding:1px 2px}.btb .mk3{grid-column:1/4}.btb .s1{grid-column:1/2}.btb .s2{grid-column:3/4}.btb select{width:100%}}
-"""
-JS = r"""(v)=>{
- const cb=document.getElementById('cvbub');if(cb)cb.remove();
- const H=t=>[...document.querySelectorAll('.pn h2')].find(e=>e.innerText.includes(t));
- const tor=H('日目の取組').closest('.pn'),sug=H('場所中の過ごし方').closest('.pn');
- const fold=(el,title,small,open)=>{const d=document.createElement('details');d.className='bacc';if(open)d.open=true;d.innerHTML='<summary><b>'+title+'</b><small>'+small+'</small></summary>';el.parentNode.insertBefore(d,el);d.appendChild(el);return d;};
- const grp=[...sug.querySelectorAll('b,h3,div')].filter(e=>/^(関取|幕下|三段目以下)\s*\d+\s*人$/.test(e.innerText.trim())).map(e=>e.innerText.trim());
- fold(sug,'場所中の過ごし方',(grp.length?grp.join('・')+'・':'')+'明日の朝稽古と午後。押すと変えられます',false);
- const nxs=[...tor.querySelectorAll(':scope>.nx')];
- const info=nx=>{const m=nx.querySelector('.nxm');const s=m.children;const nm=x=>x.querySelector('.nm').innerText,sub=x=>x.querySelector('.mute').innerText;
-  const rows=[...nx.querySelectorAll('table.yt tr')].slice(1);const mk=i=>rows.map(r=>r.cells[i].innerText.trim()).join('');
-  const sel=[...nx.querySelectorAll('select')];const st=sel.map(x=>x.options[x.selectedIndex].text.replace(/^.*?:/,'')).join('・');
-  return {a:nm(s[0]),as:sub(s[0]),c:nm(s[2]),cs:sub(s[2]),ma:mk(1),mc:mk(2),st:st,os:nx.classList.contains('os'),sel:sel,seki:/横綱|大関|関脇|小結|前頭|十両/.test(sub(s[0]))};};
- const row=(nx,i)=>{const d=info(nx);const r=document.createElement('div');r.className='br'+(d.os?' os':'')+(i===0?' op':'');
-  r.innerHTML='<div class="a">'+(d.os?'★':'')+d.a+'<small>'+d.as+'</small></div><div class="v">対</div><div class="c">'+d.c+'<small>'+d.cs+'</small></div><div class="x">'+(i===0?'▲':'▼')+'</div><div class="p">予想 <b>'+d.ma+'</b> 対 '+d.mc+' ・ 作戦 '+d.st+'</div>';return r;};
- if(v===1||v===3){const L=document.createElement('div');L.className='bl';let first=true;const keep=[];
-  nxs.forEach((nx,i)=>{const d=info(nx);if(v===3&&d.seki){keep.push(nx);return;}const r=row(nx,first?0:1);L.appendChild(r);if(first){const o=document.createElement('div');o.className='bopen';nx.parentNode.insertBefore(o,nx);o.appendChild(nx);L.appendChild(o);first=false;}else nx.remove();});
-  if(v===1){tor.insertBefore(L,tor.querySelector(':scope>.nx, :scope>.bopen')||null);tor.querySelector('h2').insertAdjacentHTML('afterend','<div class="mute kaku" style="font-size:12px;margin:2px 0 6px">1 番 1 行。押すと新聞の予想・本人の話・作戦が開きます。予想は 相撲日報・スポーツ角界・週刊土俵裏 の順。</div>');}
-  else{const last=keep[keep.length-1];const d=document.createElement('details');d.className='bacc';d.innerHTML='<summary><b>幕下から下の取組</b><small>'+L.querySelectorAll('.br').length+' 番・押すと 1 番 1 行で見られます</small></summary>';d.appendChild(L);last.insertAdjacentElement('afterend',d);
-   tor.querySelector('h2').insertAdjacentHTML('afterend','<div class="mute kaku" style="font-size:12px;margin:2px 0 6px">関取の取組は今までどおり。幕下から下はたたんであります。</div>');}}
- if(v===2){const t=document.createElement('table');t.className='btb';t.innerHTML='<tr><th>部屋の力士</th><th></th><th>相手</th><th>予想(日報・角界・土俵裏)</th><th>立ち合い</th><th>組み手</th><th class="hs"></th></tr>';
-  nxs.forEach(nx=>{const d=info(nx);const tr=document.createElement('tr');if(d.os)tr.className='os';
-   tr.innerHTML='<td class="a">'+(d.os?'★':'')+d.a+'<small>'+d.as+'</small></td><td style="color:var(--kin)">対</td><td>'+d.c+'<small>'+d.cs+'</small></td><td class="mk3"><b style="color:var(--kin)">'+d.ma+'</b> / '+d.mc+'</td><td class="s1"></td><td class="s2"></td><td class="hs"><button class="btn sm dt">詳しく</button></td>';
-   d.sel.forEach((s,j)=>{[...s.options].forEach(o=>o.text=o.text.replace(/^.*?:/,''));tr.querySelector(j?'.s2':'.s1').appendChild(s);});t.appendChild(tr);nx.remove();});
-  tor.appendChild(t);}
-}"""
+f=os.path.abspath(sys.argv[1]); out=sys.argv[2] if len(sys.argv)>2 else 'samples'
+SETUP="""()=>{localStorage.clear();newGameReal('高田川');UI.title=false;UI.start=null;while(G.ev.length)resolveEv(G.ev[0].id,0);nextCycle();while(G.ev.length)resolveEv(G.ev[0].id,0);
+ while(G.phase==='train')doWeek();for(let i=0;i<4;i++)advanceDay();while(G.ev.length)resolveEv(G.ev[0].id,0);go('basho');
+ [...document.querySelectorAll('body *')].forEach(e=>{const c=getComputedStyle(e);if(c.position==='fixed'&&e.offsetHeight>300&&e.id!=='pv'&&!e.closest('#pv'))e.remove();});}"""
+JS=r"""(v)=>{const B=G.B;const nx=B.cur.filter(p=>G.R[p[0]].h===ME()||G.R[p[1]].h===ME());
+const pr=p=>{const a=G.R[p[0]].h===ME()?G.R[p[0]]:G.R[p[1]];return [a,a===G.R[p[0]]?G.R[p[1]]:G.R[p[0]]];};
+const sim=(a,o,ta,ku)=>{let w=0;const N=300;for(let i=0;i<N;i++){const f=fight(a,o,{day:B.day+1,big:false,tA:{ta:ta,kumi:ku},tB:null,nar:false});if(f.w===a)w++;}return Math.round(w/N*100);};
+const wd=x=>x>=70?['有利','g']:x>=57?['やや有利','g']:x>=44?['五分','m']:x>=31?['やや不利','b']:['不利','b'];
+const [A,O]=pr(nx[0]);const tac={任:sim(A,O,'任','任'),真:sim(A,O,'真','任'),張:sim(A,O,'張','Y'),O:sim(A,O,'任','O'),Y:sim(A,O,'任','Y'),変:sim(A,O,'変','任')};
+let best='任';['真','張','O','Y'].forEach(k=>{if(tac[k]>tac[best])best=k;});
+const TN={任:'おまかせ',真:'真っ向から',張:'張り差しで組みに行く',O:'押しに徹する',Y:'四つに組む',変:'変化(立ち合いで横に動く)'};
+const TD={任:'本人のいつもの相撲',真:'正面から当たる',張:'当たりは少し弱いが、組みやすい',O:'突き押しの形に持ち込む',Y:'まわしを取って組む形に持ち込む',変:'相手の踏み込みが鋭いほど決まる。外れると大きく不利。評判が少し下がる'};
+const chips=[['+','兄弟子の助言','同じ相手に勝っている兄弟子から、攻め方を聞いた'],['+','研究','映像で相手の癖を見た'],['−','疲れ','疲れが少したまっている'],['+','体重で勝る','相手より 12kg 重い']];
+const meter=x=>{const w=wd(x);return '<span class="adm '+w[1]+'"><b>'+w[0]+'</b><small>勝ち目 およそ '+x+'%</small></span>';};
+const RS='<p class="mute" style="font-size:11px;margin:6px 0 0">勝ち目は、ゲームの中の取組の計算を 300 回ためして数えたもの(毎回少し変わります)。</p>';
+// けが
+const K=pr(nx[1]||nx[0])[0];const KO=pr(nx[1]||nx[0])[1];const kd=B.day;
+const kgCause=['疲れがたまっていた(疲れ 62)','古傷の右膝をまた痛めた','負けた一番で土俵下へ落ちた'];
+let h='';
+if(v==='kg1'){h='<div class="kgm"><div class="kgh">けがの知らせ<small>'+kd+'日目</small></div><div class="kgn"><b>'+esc(K.n)+'</b>('+esc(K.rkS)+')</div>'+
+ '<table class="kgt"><tr><th>取組</th><td>'+kd+'日目 対 '+esc(KO.n)+'(寄り倒しで負け)</td></tr><tr><th>けが</th><td><b class="shu">右膝・中くらい</b> 全治およそ 4 週</td></tr><tr><th>おもな原因</th><td>'+kgCause.map(x=>'・'+x).join('<br>')+'</td></tr><tr><th>明日から</th><td>方針「おまかせ」→ 師匠の判断で<b>休場</b>させます</td></tr></table>'+
+ '<div class="btns"><button class="btn main">休場させる</button><button class="btn">出場を続ける</button><button class="btn">あとで決める</button></div></div>';}
+if(v==='kg2'){h='<div class="kgb"><span class="kgi">けが</span><b>'+esc(K.n)+'</b>('+esc(K.rkS)+')が'+kd+'日目、'+esc(KO.n)+'との一番で<b>右膝</b>を痛めました(中くらい・全治およそ 4 週)。明日から休場します。<button class="btn sm">くわしく ▼</button></div>'+
+ '<div class="pn"><h2>'+kd+'日目の結果</h2><div class="kgr inj"><span class="lb">●</span><b>'+esc(K.n)+'</b> 寄り倒し '+esc(KO.n)+' <span class="tag shu">けが</span></div><div class="kgr"><span class="lb">○</span><b>'+esc(A.n)+'</b> 押し出し '+esc(O.n)+'</div></div>';}
+if(v==='kg3'){h='<div class="pn"><h2>'+kd+'日目の結果</h2><div class="kgr"><span class="lb">○</span><b>'+esc(A.n)+'</b> 押し出し '+esc(O.n)+'</div><div class="kgr inj open"><span class="lb">●</span><b>'+esc(K.n)+'</b> 寄り倒し '+esc(KO.n)+' <span class="tag shu">けが ▲</span>'+
+ '<div class="kgx"><b>右膝・中くらい</b>(全治およそ 4 週)。明日から休場。<br>原因:'+kgCause.join('/')+'<div class="btns" style="margin-top:4px"><button class="btn sm main">休場させる</button><button class="btn sm">出場を続ける</button></div></div></div></div>'+
+ '<div class="pn"><h2>部屋の星取表</h2><table class="tb"><tr><td>'+esc(K.rkS)+'</td><td>'+esc(K.n)+' <span class="tag shu">右膝</span></td><td>○●○<span class="kgd">●<i>痛</i></span>や</td></tr></table></div>';}
+// アドバイス
+const tacBtns=(cur)=>['任','真','張','O','Y','変'].map(k=>'<button class="adb'+(k===cur?' on':'')+(k===best?' rec':'')+'"><b>'+TN[k]+(k===best?' <em>おすすめ</em>':'')+'</b><small>'+TD[k]+'</small><span class="'+wd(tac[k])[1]+'">'+wd(tac[k])[0]+' '+tac[k]+'%</span></button>').join('');
+if(v==='ad1'){h='<div class="pn"><h2>'+(B.day+1)+'日目の一番<span class="sub">作戦を決められます</span></h2><div class="adc"><div class="adt"><div><b class="nm">'+esc(A.n)+'</b><small>'+esc(A.rkS)+'・'+B.rec[A.id].w+'勝'+B.rec[A.id].l+'敗</small></div><div class="vs">対</div><div><b class="nm">'+esc(O.n)+'</b><small>'+esc(O.rkS)+'・'+styleName(O)+'</small></div>'+meter(tac[best])+'</div>'+
+ '<div class="ado">親方「相手は'+styleName(O)+'。'+TN[best]+'でいけ」<span class="mute">(おまかせ '+tac['任']+'% → '+tac[best]+'%)</span><button class="btn sm main">おすすめにする</button></div>'+
+ '<div class="adk">'+chips.map(c=>'<span class="'+(c[0]==='+'?'p':'n')+'">'+c[0]+c[1]+'</span>').join('')+'</div><div class="adg">'+tacBtns(best)+'</div>'+
+ '<div class="adp"><b>過ごし方</b> 朝稽古 <button class="pc on">軽め</button><button class="pc">しっかり</button><button class="pc">休む</button> 午後 <button class="pc on">昼寝</button><button class="pc">治療</button><button class="pc">自由</button></div>'+RS+'</div></div>';}
+if(v==='ad2'){h='<div class="pn"><h2>'+(B.day+1)+'日目の一番</h2><div class="ad2"><div class="ad2s"><b class="nm">'+esc(A.n)+'</b><small>'+esc(A.rkS)+'</small><ul><li>調子:'+condWord(A)+'</li><li>疲れ:'+fatWord(A)+'</li><li>得意:'+styleName(A)+'</li></ul></div><div class="ad2m">'+meter(tac['任'])+'<div class="vs">対</div></div><div class="ad2s"><b class="nm">'+esc(O.n)+'</b><small>'+esc(O.rkS)+'</small><ul><li>得意:'+styleName(O)+'</li><li>立ち合い:'+lvWord(O.a.tac)+'</li><li>対戦:0勝0敗</li></ul></div></div>'+
+ '<div class="adk">'+chips.map(c=>'<span class="'+(c[0]==='+'?'p':'n')+'" title="'+c[2]+'">'+c[0]+c[1]+'</span>').join('')+'</div>'+
+ '<div class="ado"><b>親方のおすすめ</b>:'+TN[best]+'(勝ち目 '+tac['任']+'% → '+tac[best]+'%)<button class="btn sm main">これにする</button></div>'+
+ '<div class="adr"><span>立ち合い</span>'+['任','真','張','変'].map(k=>'<button class="pc'+(k===(best==='張'?'張':'任')?' on':'')+'">'+TN[k].replace(/[(で].*$/,'')+' '+tac[k]+'%</button>').join('')+'</div><div class="adr"><span>組み手</span>'+['任','O','Y'].map(k=>'<button class="pc'+(k==='任'?' on':'')+'">'+TN[k].replace(/(に徹する|に組む)/,'')+' '+tac[k]+'%</button>').join('')+'</div>'+RS+'</div>';}
+if(v==='ad3'){const rows=nx.slice(0,6).map(p=>{const [a,o]=pr(p);const x=sim(a,o,'任','任');let bk='任',bv=x;['張','O','Y'].forEach(k=>{const t=k==='張'?sim(a,o,'張','Y'):sim(a,o,'任',k);if(t>bv){bv=t;bk=k;}});
+  return '<tr><td><b>'+esc(a.n)+'</b><small>'+esc(a.rkS)+'</small></td><td>'+esc(o.n)+'<small>'+styleName(o)+'</small></td><td>'+meter(x)+'</td><td>'+(bk==='任'?'おまかせのまま':TN[bk]+'<small>'+x+'% → '+bv+'%</small>')+'</td><td>'+(a.fat>50?'<span class="tag shu">疲れ</span>':'')+(a.inj?'<span class="tag shu">けが</span>':'')+'</td><td><button class="btn sm">くわしく</button></td></tr>';}).join('');
+ h='<div class="pn"><h2>'+(B.day+1)+'日目の取組と作戦<span class="sub">部屋の力士 '+nx.length+' 番</span></h2><div class="btns"><button class="btn main">全員おすすめの作戦にする</button></div><table class="tb ad3"><tr><th>力士</th><th>相手</th><th>見込み</th><th>おすすめ</th><th>気がかり</th><th></th></tr>'+rows+'</table>'+RS+'</div>';}
+document.head.insertAdjacentHTML('beforeend','<style>.kgm{max-width:560px;margin:10px auto;border:2px solid #c0503a;border-radius:10px;padding:12px 16px;background:var(--paper)}.kgh{font:bold 18px sans-serif;color:#c0503a;margin-bottom:4px}.kgh small{font-weight:normal;font-size:12px;margin-left:8px;opacity:.7}.kgn{font-size:20px;margin-bottom:6px}.kgt{width:100%;font-size:14px;border-collapse:collapse}.kgt th{text-align:left;width:6em;vertical-align:top;opacity:.75;font-weight:normal;padding:4px}.kgt td{padding:4px}'+
+ '.kgb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:2px solid #c0503a;background:rgba(192,80,58,.15);border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:14px}.kgi{background:#c0503a;color:#fff;border-radius:6px;padding:2px 8px;font-weight:bold}.kgb .btn{margin-left:auto}'+
+ '.kgr{padding:6px 4px;border-bottom:1px solid var(--line);font-size:15px}.kgr .lb{display:inline-block;width:1.6em}.kgr.inj{background:rgba(192,80,58,.12)}.kgx{margin:6px 0 2px 1.6em;font-size:13px;line-height:1.6;border-left:3px solid #c0503a;padding-left:8px}.kgd{position:relative}.kgd i{position:absolute;top:-10px;left:0;font-size:9px;color:#fff;background:#c0503a;border-radius:3px;padding:0 2px;font-style:normal}'+
+ '.adc{border:1px solid var(--line);border-radius:8px;padding:10px}.adt{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.adt small,.ad2s small{display:block;font-size:12px;opacity:.7}.adt .nm,.ad2s .nm{font-size:20px}.vs{opacity:.6}'+
+ '.adm{display:inline-flex;flex-direction:column;align-items:center;border-radius:8px;padding:4px 12px;margin-left:auto}.adm b{font-size:18px}.adm small{font-size:11px}.adm.g{background:rgba(111,174,124,.25);color:#8fd19c}.adm.m{background:rgba(201,162,74,.25);color:#e0c16a}.adm.b{background:rgba(192,80,58,.25);color:#ff8a70}'+
+ '.ado{margin:8px 0;padding:8px 10px;border-left:4px solid #c9a24a;background:rgba(201,162,74,.1);display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}.ado .btn{margin-left:auto}.adk{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.adk span{font-size:12px;border-radius:10px;padding:1px 8px}.adk .p{background:#3f7a4b;color:#fff}.adk .n{background:#9a3524;color:#fff}'+
+ '.adg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.adb{text-align:left;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:transparent;color:inherit}.adb b{display:block;font-size:14px}.adb em{font-style:normal;font-size:10px;background:#c9a24a;color:#1a140c;border-radius:6px;padding:0 4px}.adb small{display:block;font-size:11px;opacity:.75}.adb span{font-size:12px;font-weight:bold}.adb span.g{color:#8fd19c}.adb span.m{color:#e0c16a}.adb span.b{color:#ff8a70}.adb.on{border:2px solid #c9a24a;background:rgba(201,162,74,.12)}'+
+ '.adp{margin-top:8px;font-size:13px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.pc{border:1px solid var(--line);border-radius:14px;padding:3px 10px;background:transparent;color:inherit;font-size:13px}.pc.on{background:#c9a24a;color:#1a140c;border-color:#c9a24a}'+
+ '.ad2{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}.ad2s ul{margin:4px 0 0;padding-left:16px;font-size:13px}.ad2m{text-align:center}.adr{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0;font-size:13px}.adr>span{width:5em;opacity:.75}'+
+ '.ad3 td small{display:block;font-size:11px;opacity:.7}.ad3 .adm{margin:0;padding:2px 8px}.ad3 .adm b{font-size:14px}@media(max-width:820px){.adg{grid-template-columns:1fr 1fr}}</style>');
+const pb=document.querySelector('#pv .pvb');pb.innerHTML=h;pb.scrollTop=0;}"""
 with sync_playwright() as p:
-    b = p.chromium.launch()
-    for v in (0, 1, 2, 3):
-        for nm, (W, H) in {'': (1180, 820), '_phone': (390, 844)}.items():
-            pg = b.new_page(viewport={'width': W, 'height': H}, device_scale_factor=2)
-            pg.goto('file://' + f); pg.evaluate("localStorage.clear();localStorage.setItem('sumoSkin','urushik')"); pg.reload()
-            pg.evaluate("()=>{newGameReal('伊勢ヶ濱');UI.title=false;UI.start=null;while(G.ev.length)resolveEv(G.ev[0].id,0);nextCycle();while(G.phase==='train'){doWeek();while(G.ev.length)resolveEv(G.ev[0].id,0);}for(let i=0;i<5;i++)advanceDay();const c=cvScene();if(c)G.cvS=c.key;G.cvW=cvKey();UI.view='basho';applySkin('urushik');render();}")
-            pg.wait_for_timeout(400)
-            if v: pg.add_style_tag(content=CSS); pg.evaluate(JS, v)
-            pg.wait_for_timeout(200)
-            name = 'bs%d%s' % (v, nm)
-            pg.evaluate("()=>{const h=[...document.querySelectorAll('.pn h2')].find(e=>e.innerText.includes('日目の取組'));scrollTo(0,h.getBoundingClientRect().top+scrollY-(innerWidth<760?180:130))}")
-            pg.wait_for_timeout(150); pg.screenshot(path=os.path.join(out, name + '.png'))
-            print(name, '全体 %.1f 画面' % (pg.evaluate("document.documentElement.scrollHeight") / H), '横あふれ', pg.evaluate("document.documentElement.scrollWidth>innerWidth"))
-    b.close()
+    b=p.chromium.launch()
+    for v in ('kg1','kg2','kg3','ad1','ad2','ad3'):
+        for W,H,suf in ((1180,820,'_ipad'),(820,1180,'_ipadv')):
+            pg=b.new_page(viewport={'width':W,'height':H});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+            pg.goto('file://'+f);pg.wait_for_timeout(1200);pg.evaluate(SETUP);pg.wait_for_timeout(300);pg.evaluate(JS,v);pg.wait_for_timeout(300)
+            pg.screenshot(path=f'{out}/{v}{suf}.png');print(v,suf,errs[:2]);pg.close()
