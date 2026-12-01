@@ -1,7 +1,7 @@
 # Grand Sumo Manager(旧名 Sumo Manager・相撲部屋物語)引き継ぎ資料
 
-作成日:2026-11-19(v307 で更新、2026-12-01)
-最新版:`sumo_manager_v307.html`(単一 HTML、外部ファイルなし。背景の錦絵と字体も中に入れてある。約 4.5MB)
+作成日:2026-11-19(v308 で更新、2026-12-01)
+最新版:`sumo_manager_v308.html`(単一 HTML、外部ファイルなし。背景の錦絵と字体も中に入れてある。約 4.5MB)
 前回の引き継ぎ:SumoManager_Handoff_20261119_v87.md(v96 時点)
 
 ---
@@ -335,6 +335,7 @@
 | v305 | 親方 2 人の和服・全身の絵を足す(ダルマさんが Gemini で作り、年寄名と下の名前を添えて送った) | 稲川=元普天王・若藤=元皇司。年寄名から元の四股名は協会の名簿(ゲームの中のデータ)で引いた。元の四股名で `PIMGO` に入れる。元の絵 `data/src/oy26/extra/`、まとめ `data/oy305.json`、`patches/patch308.py`。 |
 | v306 | 親方 2 人の和服・全身の絵を足す(ダルマさんが Gemini で作り、年寄名と下の名前を添えて送った) | 片男波=元玉春日・春日野=元栃乃和歌。年寄名から元の四股名は協会の名簿(ゲームの中のデータ)で引いた。元の四股名で `PIMGO` に入れる。元の絵 `data/src/oy26/extra/`、まとめ `data/oy306.json`、`patches/patch309.py`。 |
 | v307 | 親方 3 人の和服・全身の絵を足す(ダルマさんが Gemini で作り、年寄名と下の名前を添えて送った) | 竹縄=元栃乃洋・二十山=元栃乃花・富士ヶ根=元大善。年寄名から元の四股名は協会の名簿(ゲームの中のデータ)で引いた。元の四股名で `PIMGO` に入れる。元の絵 `data/src/oy26/extra/`、まとめ `data/oy307.json`、`patches/patch310.py`。 |
+| v308 | 親方 3 人の和服・全身の絵を足す(ダルマさんが Gemini で作り、年寄名と下の名前を添えて送った) | 岩友=元碧山・清見潟=元栃煌山・三保ヶ関=元栃栄。年寄名から元の四股名は協会の名簿(ゲームの中のデータ)で引いた。元の四股名で `PIMGO` に入れる。元の絵 `data/src/oy26/extra/`、まとめ `data/oy308.json`、`patches/patch311.py`。 |
 
 保存データのキー:v141 は `sumoManager141`(v140 の `sumoManager140` も読む。v137 から保存は縮めた文字「LZ1:…」で、保存できたら前の版の保存を消す)。v43 は `sumoManager43`。読み込み時に `sumoManager42`・`sumoManager41`・`sumoManager40`・`sumoManager39`・`sumoManager38`・`sumoManager37`・`sumoManager36`・`sumoManager35`・`sumoManager34`・`sumoManager33`・`sumoManager32`・`sumoManager31`・`sumoManager30`・`sumoManager29`・`sumoManager28`・`sumoManager27`・`sumoManager26`・`sumoManager25`・`sumoManager24`・`sumoManager23`・`sumoManager22`・`sumoManager21`・`sumoManager20`・`sumoManager19`・`sumoManager18`・`sumoManager17`・`sumoManager16`・`sumoManager15`・`sumoManager14`・`sumoManager13`・`sumoManager12`・`sumoManager11` と `sumoHeyaMonogatari10`〜`2` から自動で引き継ぐ(`migrate()` で v2→…→v14 を順に変換。v12→v13 は `mig13`、v13→v14 は `mig14`、v14→v15 は `mig15`、v15→v16 は `mig16`、v16→v17 は `mig17`、v17→v18 は `mig18`、v18→v19・v19→v20・v20→v21・v21→v22・v22→v23・v23→v24・v24→v25 は版の番号だけ変える。v25→v26 は実名の力士に経歴を引くための元の四股名 `r.kk` を付ける。v26→v27・v27→v28・v28→v29・v29→v30・v30→v31・v31→v32・v32→v33・v33→v34・v34→v35・v35→v36・v36→v37・v37→v38・v38→v39・v39→v40・v40→v41・v41→v42・v42→v43 は版の番号だけ(v41 の施設は新しく始めたときだけ)(v32 の優勝同点・次点の記録は、これからの場所にだけ付く)。v29 の伸びしろの変更は、これから作られる力士にだけ効く)。起動時は `G.order` があるかだけを確かめる(版の番号では確かめない。次の版でも書き換え不要)。
 
