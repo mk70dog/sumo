@@ -30,13 +30,14 @@ SETUP = """(sk)=>{newGameReal('伊勢ヶ濱');UI.title=false;UI.start=null;while
 with sync_playwright() as pw:
     br = pw.chromium.launch()
     for v in (0, 1, 2, 3):
-        for nm, vp in (('pad', (1180, 820)), ('phone', (390, 844))):
+        for nm, vp in (('pad', (1180, 820)), ('phone', (390, 844)), ('ipad', (1180, 820)), ('ipadv', (820, 1180))):
             pg = br.new_page(viewport={'width': vp[0], 'height': vp[1]}, device_scale_factor=2); errs = []
             pg.on('pageerror', lambda e: errs.append(str(e)))
             pg.goto('file://' + f); pg.wait_for_timeout(1000); pg.evaluate(SETUP, skin)
             if v: pg.add_style_tag(content=CSS[v])
             pg.wait_for_timeout(300)
             h = pg.evaluate("()=>{const n=document.getElementById('nav');return Math.ceil(n.getBoundingClientRect().bottom)+120;}")
-            pg.screenshot(path=os.path.join(out, 'tb%d%s.png' % (v, '' if nm == 'pad' else '_phone')), clip={'x': 0, 'y': 0, 'width': vp[0], 'height': min(vp[1], h)})
+            if nm in ('ipad', 'ipadv'): pg.screenshot(path=os.path.join(out, 'tb%d_%s.png' % (v, nm)))  # 画面全体
+            else: pg.screenshot(path=os.path.join(out, 'tb%d%s.png' % (v, '' if nm == 'pad' else '_phone')), clip={'x': 0, 'y': 0, 'width': vp[0], 'height': min(vp[1], h)})
             print('tb%d' % v, nm, errs[:2]); pg.close()
     br.close()
