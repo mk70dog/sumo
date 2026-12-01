@@ -1,7 +1,7 @@
 # Grand Sumo Manager(旧名 Sumo Manager・相撲部屋物語)引き継ぎ資料
 
-作成日:2026-11-19(v291 で更新、2026-12-01)
-最新版:`sumo_manager_v291.html`(単一 HTML、外部ファイルなし。背景の錦絵と字体も中に入れてある。約 4.5MB)
+作成日:2026-11-19(v292 で更新、2026-12-01)
+最新版:`sumo_manager_v292.html`(単一 HTML、外部ファイルなし。背景の錦絵と字体も中に入れてある。約 4.5MB)
 前回の引き継ぎ:SumoManager_Handoff_20261119_v87.md(v96 時点)
 
 ---
@@ -319,6 +319,7 @@
 | v289 | 本物の親方 26 人の絵を和服・全身の新しい作風に(ダルマさん「実施」) | Gemini で 1 人ずつ描き直し(依頼書 `docs/gemini_oyakata26.txt`。見本は添付せず、今の絵 1 枚だけ渡して「描き直して」と頼むと顔が残る。2 人ずつ・見本つきでは見本の顔を写された)。元の絵 `data/src/oy26/done/`(01_両国_a は 1 回目の予備)、まとめ `tools/mkoy289.py` → `data/oy289.json`(幅 240)。`patches/patch292.py` で `PIMGO` の 25 人と元宝富士(`PIMG['桐山']`)を同じ場所で置きかえた(ファイルは 24.3→23.9MB)。小さな枠(`.pih`・`.dpbig img`・`.dprow img`・`.kmi`)は上の端から切り抜く。 |
 | v290 | 親方 23 人の和服・全身の絵を足す(ダルマさんが Gemini で作り、年寄名と下の名前を添えて送った) | 武蔵川=元武蔵丸・山響=元巌雄・二子山=元雅山・大鳴戸=元出島・山分=元武雄山・秀ノ山=元琴奨菊・放駒=元玉乃島・松ヶ根=元玉力道・中村=元嘉風・鳴戸=元琴欧洲・西岩=元若の里・千田川=元徳勝龍・若松=元朝乃若・錦戸=元水戸泉・二所ノ関=元稀勢の里・大山=元北勝富士・君ヶ濱=元隠岐の海・東関=元高見盛・八角=元北勝海・小野川=元北太樹・常盤山=元隆三杉・湊=元湊富士・湊川=元貴景勝。年寄名から元の四股名は協会の名簿(ゲームの中のデータ)で引いた。元の四股名で `PIMGO` に入れる。元の絵 `data/src/oy26/extra/`(大鳴戸は差し替えた 2 枚目、1 枚目は 出島_a.jpg)、まとめ `data/oy290.json`、`patches/patch293.py`。ダルマさんの最初の名前の「二子山」は「山響(元巌雄)」の直し。秀ノ山(元琴奨菊)・君ヶ濱・大山・二所ノ関・千田川の絵は頭に小さなまげがある(ダルマさんの絵のまま)。 |
 | v291 | 親方 5 人の和服・全身の絵を足す(ダルマさんが Gemini で作り、年寄名と下の名前を添えて送った) | 高崎=元金開山・中立=元小城錦・出羽海=元小城ノ花・枝川=元蒼樹山・時津風=元土佐豊。年寄名から元の四股名は協会の名簿(ゲームの中のデータ)で引いた。元の四股名で `PIMGO` に入れる。元の絵 `data/src/oy26/extra/`、まとめ `data/oy291.json`、`patches/patch294.py`。 |
+| v292 | 親方 2 人の和服・全身の絵を足す(ダルマさんが Gemini で作り、年寄名と下の名前を添えて送った) | 立浪=元旭豊・玉ノ井=元栃東。年寄名から元の四股名は協会の名簿(ゲームの中のデータ)で引いた。元の四股名で `PIMGO` に入れる。元の絵 `data/src/oy26/extra/`、まとめ `data/oy292.json`、`patches/patch295.py`。 |
 
 保存データのキー:v141 は `sumoManager141`(v140 の `sumoManager140` も読む。v137 から保存は縮めた文字「LZ1:…」で、保存できたら前の版の保存を消す)。v43 は `sumoManager43`。読み込み時に `sumoManager42`・`sumoManager41`・`sumoManager40`・`sumoManager39`・`sumoManager38`・`sumoManager37`・`sumoManager36`・`sumoManager35`・`sumoManager34`・`sumoManager33`・`sumoManager32`・`sumoManager31`・`sumoManager30`・`sumoManager29`・`sumoManager28`・`sumoManager27`・`sumoManager26`・`sumoManager25`・`sumoManager24`・`sumoManager23`・`sumoManager22`・`sumoManager21`・`sumoManager20`・`sumoManager19`・`sumoManager18`・`sumoManager17`・`sumoManager16`・`sumoManager15`・`sumoManager14`・`sumoManager13`・`sumoManager12`・`sumoManager11` と `sumoHeyaMonogatari10`〜`2` から自動で引き継ぐ(`migrate()` で v2→…→v14 を順に変換。v12→v13 は `mig13`、v13→v14 は `mig14`、v14→v15 は `mig15`、v15→v16 は `mig16`、v16→v17 は `mig17`、v17→v18 は `mig18`、v18→v19・v19→v20・v20→v21・v21→v22・v22→v23・v23→v24・v24→v25 は版の番号だけ変える。v25→v26 は実名の力士に経歴を引くための元の四股名 `r.kk` を付ける。v26→v27・v27→v28・v28→v29・v29→v30・v30→v31・v31→v32・v32→v33・v33→v34・v34→v35・v35→v36・v36→v37・v37→v38・v38→v39・v39→v40・v40→v41・v41→v42・v42→v43 は版の番号だけ(v41 の施設は新しく始めたときだけ)(v32 の優勝同点・次点の記録は、これからの場所にだけ付く)。v29 の伸びしろの変更は、これから作られる力士にだけ効く)。起動時は `G.order` があるかだけを確かめる(版の番号では確かめない。次の版でも書き換え不要)。
 
