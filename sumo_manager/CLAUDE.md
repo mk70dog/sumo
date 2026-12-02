@@ -22,7 +22,8 @@
 1. このフォルダに置く:本体 `sumo_manager_vNN.html`、`patches/patchNN.py`、新しい元データは `data/`、引き継ぎ資料の新版は `docs/`。
    入口の飛び先を新しい版に書き換える(リポジトリ直下の `index.html` とこのフォルダの `index.html`、それぞれ 2 か所)。公開 URL は https://mk70dog.github.io/sumo/
    このフォルダの `latest.json` も新しい版に書き換える(`{"v":版の番号,"file":"sumo_manager_vNN.html","note":"ひとことの説明"}`)。ゲームの「アプリを更新」ボタンはこれを見て新しい版へ切り替える。本体の `const APPV=` も版の番号にする。
-2. `main` にコミットして push する(`git push origin main`)。
+   GitHub Pages に出すファイルをしぼる `_config.yml`(リポジトリ直下)を作り直す:`python3 sumo_manager/tools/pagescfg.py`(最新の 5 版だけ出す。Pages は 1GB・10 分までなので、全部の版を出すと時間切れになる。2026-12-02 の v339 で起きた)。
+2. `main` にコミットして push する(`git push origin main`)。push のあと、Pages の公開が成功したかを `gh api repos/mk70dog/sumo/actions/runs?per_page=1` で確かめる。
 3. claude.ai のプロジェクト「sumo」に引き継ぎ資料の新版を保存し、`claude/00_再開手順.md` の「最新版」の行を更新する。
 4. ダルマさんに本体と引き継ぎ資料のファイルも送る。
 
