@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>見本:部屋の育つ環境</title>
+<style>
+body{background:#0b0a08;color:#ece4d3;font:14px/1.6 'Hiragino Maru Gothic ProN','Noto Sans CJK JP',sans-serif;margin:0;padding:16px}
+h1{font-size:18px;color:#e0b44a;margin:6px 0 10px}
+.pn{background:#151310;border:1px solid #3a3224;border-radius:8px;padding:12px 14px;margin:0 0 22px;max-width:1100px}
+.pn h2{margin:0 0 6px;font-size:18px;border-left:5px solid #d9b25e;padding-left:10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pn h2 .sub{font-size:13px;color:#a8a08c;font-weight:400}
+.mute{color:#a8a08c}.g{color:#5cb85c}.r{color:#e0674f}.y{color:#e0b44a}
+/* A */
+.sum{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}
+.big{font-size:34px;font-weight:700;line-height:1}.big small{font-size:14px;margin-left:4px}
+.scale{position:relative;flex:1;min-width:260px;height:14px;border-radius:7px;background:linear-gradient(90deg,#7a2a1e 0%,#7a2a1e 42%,#6b5a2a 42%,#6b5a2a 56%,#2f6b32 56%,#2f6b32 100%)}
+.scale i{position:absolute;top:-5px;width:4px;height:24px;background:#fff;border-radius:2px}
+.scale b{position:absolute;top:18px;font-size:11px;color:#cfc6b0;font-weight:400;transform:translateX(-50%);white-space:nowrap}
+.scale .ln{position:absolute;top:-4px;height:22px;border-left:2px dashed #fff8}
+.yg{font-size:13px;background:#1f1b15;border-radius:6px;padding:6px 10px;margin:22px 0 10px}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row{border:1px solid #3a3224;border-radius:6px;padding:8px 10px;background:#1a1712}
+.row .t{display:flex;align-items:center;gap:8px}.row .t b{font-size:15px}.row .t .w{font-size:11px;color:#a8a08c}
+.row .t .v{margin-left:auto;font-size:18px;font-weight:700}
+.bar{height:8px;border-radius:4px;background:#0006;overflow:hidden;margin:4px 0}.bar i{display:block;height:100%}
+.row .d{font-size:12px;color:#cfc6b0}.row .a{font-size:12px;margin-top:4px}
+.row.low{border-color:#e0674f;box-shadow:0 0 0 1px #e0674f inset}
+.btn{display:inline-block;border:1px solid #d9b25e;color:#e0b44a;border-radius:4px;padding:1px 8px;font-size:12px;margin-left:6px}
+/* B */
+.b-top{font-size:15px;margin:4px 0 8px}
+.b-list{display:flex;flex-direction:column;gap:6px}
+.b-it{display:grid;grid-template-columns:130px 1fr 60px;gap:10px;align-items:center;padding:6px 8px;border-bottom:1px dashed #3a3224}
+.b-it .m{font-size:22px;font-weight:700;text-align:center}
+.b-it .d{font-size:12px;color:#cfc6b0}
+@media(max-width:700px){.rows{grid-template-columns:1fr}.b-it{grid-template-columns:100px 1fr 40px}}
+</style></head><body>
+<h1>見本 env1:ひとことの判定+目盛り+4 つの札(上げ方つき)</h1>
+<div class="pn"><h2>部屋の育つ環境<span class="sub">若い弟子の素質(のびしろ)が伸びるか下がるかを決めます</span></h2>
+<div class="sum"><div class="big y">45<small>点</small></div><div><b class="y">ふつう</b> … まだ素質を伸ばすには足りません<br><span class="mute" style="font-size:12px">56 点から上で、若い弟子の素質が伸びはじめます(あと 11 点)</span></div>
+<div class="scale"><span class="ln" style="left:56%"></span><i style="left:45%"></i><b style="left:21%">下がる</b><b style="left:49%">ふつう</b><b style="left:78%">伸びる</b><b style="left:56%;top:-20px">56</b></div></div>
+<div class="yg">若い弟子(入門 6 年以内か 24 歳まで)<b> 6 人</b>:素質が伸びている <b class="g">2 人</b>・下がっている <b class="r">4 人</b>(ひとりずつの点は、力士の画面の「育つ環境」)</div>
+<div class="rows">
+<div class="row"><div class="t"><b>指導力</b><span class="w">重さ 35%</span><span class="v r">38</span></div><div class="bar"><i style="width:38%;background:#c0392b"></i></div><div class="d">親方と部屋付き親方の教える力。弟子が多すぎると下がる。</div><div class="a">上げるには:指導の得意な部屋付き親方を雇う<span class="btn">スタッフへ</span></div></div>
+<div class="row"><div class="t"><b>稽古相手</b><span class="w">重さ 30%</span><span class="v g">75</span></div><div class="bar"><i style="width:75%;background:#2f7d32"></i></div><div class="d">番付が少し上の兄弟子がいるか。出稽古の週は高くなる。</div><div class="a">上げるには:出稽古に行く<span class="btn">稽古へ</span></div></div>
+<div class="row low"><div class="t"><b>施設と体づくり</b><span class="w">重さ 20%</span><span class="v r">0</span><span class="r" style="font-size:12px">← いちばん弱い</span></div><div class="bar"><i style="width:2%;background:#c0392b"></i></div><div class="d">稽古場・食堂・医務室の広さと、ジム・管理栄養士との契約。</div><div class="a">上げるには:稽古場を広げる、ジムと契約する<span class="btn">経営へ</span></div></div>
+<div class="row"><div class="t"><b>稽古の中身</b><span class="w">重さ 15%</span><span class="v y">57</span></div><div class="bar"><i style="width:57%;background:#a8823c"></i></div><div class="d">稽古の強さ・疲れ・やる気・親方への信頼。</div><div class="a">上げるには:稽古を強めに(疲れに注意)、信頼を上げる</div></div>
+</div></div>
+
+<h1>見本 env2:短くまとめる(印と 1 行の説明)</h1>
+<div class="pn"><h2>部屋の育つ環境<span class="sub">45 点・ふつう(56 点から上で若い弟子の素質が伸びる)</span></h2>
+<div class="b-top">いまは<b class="r">素質が下がる弟子のほうが多い</b>(伸びる 2 人・下がる 4 人)。いちばんの弱点は<b class="r">施設と体づくり</b>です。</div>
+<div class="b-list">
+<div class="b-it"><b>指導力</b><div class="d">親方たちの教える力 … 指導の得意な部屋付き親方を雇うと上がる</div><div class="m r">△</div></div>
+<div class="b-it"><b>稽古相手</b><div class="d">番付の近い兄弟子 … 出稽古で補える</div><div class="m g">◎</div></div>
+<div class="b-it"><b>施設と体づくり</b><div class="d">稽古場・食堂・医務室・ジム … 経営タブで広げる・契約する</div><div class="m r">×</div></div>
+<div class="b-it"><b>稽古の中身</b><div class="d">稽古の強さ・疲れ・やる気・信頼 … 強めにすると上がる</div><div class="m y">○</div></div>
+</div></div>
+</body></html>
