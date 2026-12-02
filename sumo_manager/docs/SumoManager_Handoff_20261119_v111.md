@@ -553,7 +553,7 @@
 ## 6. 残りの作業と未決事項
 
 ### 6.0 いま作業中(2026-12-02 に v341 まで公開。次は patch345・v342)
-- **調べ中:取組板・星取表が出ない(2026-12-02、iPad・式秀部屋 2029 年秋場所 11 日目)**:本場所のタブに「取組板・星取表」がなく、「▼ 取組板・星取表」のボタンもない。`hsPanelHTML` の `panel()`/`inner()` でエラーが起きて、`bashoHTML` の包み(try/catch)で欄ごと消えていると思う。こちらで式秀 20 場所を回しても出ない。ダルマさんに「不具合の報告」の中身を頼んだ。
+- **あとで(ダルマさん「なおっていたのでまた今度」2026-12-02)**:①取組板・星取表が出なかった件(iPad・式秀 2029 年秋 11 日目、v339)は、いまは出ている。原因は不明。`hsPanelHTML` を包む `bashoHTML` の try/catch は `console.error` だけで、「不具合の報告」(`sysLog`)に残らない → 次の版で `sysLog` にも書く。②「ファイルに書き出す」(`svExport`)が iPad で名前だけの 49 バイトのテキストになる。`navigator.share({files,title})` の `title` を「"ファイル"に保存」が保存してしまう → `title` を渡さず `{files:[file]}` だけにする。どちらも未実施(案は v342 として出した)。
 - **v341 で確かめてもらうこと**:iPad で注目選手の札の今日の星がほかの星と同じ高さか。2 人相撲で相手の部屋の力士との取組が多すぎ/少なすぎないか(多すぎたら `PVP_P` を下げる)。
 - **v340 で確かめてもらうこと**:新しく始めて、スタッフタブの親方の数字(横綱・大関出身は得意の型が高い、長く親方の人は心・目利きが高い)でよいか。
 - **GitHub Pages の公開(2026-12-02)**:v339 の公開が時間切れで失敗した(全部の版と見本で 4.3GB。Pages は公開サイト 1GB・公開に 10 分まで:docs.github.com/pages/getting-started-with-github-pages/github-pages-limits)。リポジトリ直下に `_config.yml` を置き、最新の 5 版・入口・アイコンなどだけを出す(約 106MB。古い版・samples・data・docs・tools・tests・patches はリポジトリには残る)。版ができたら毎回 `python3 sumo_manager/tools/pagescfg.py` で作り直す(CLAUDE.md にも書いた)。push のあと `gh api repos/mk70dog/sumo/actions/runs?per_page=1` で成功を確かめる。
