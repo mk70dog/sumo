@@ -551,6 +551,7 @@
 ## 6. 残りの作業と未決事項
 
 ### 6.0 いま作業中(2026-12-02 に v339 まで公開。次は patch343・v340)
+- **GitHub Pages の公開(2026-12-02)**:v339 の公開が時間切れで失敗した(全部の版と見本で 4.3GB。Pages は公開サイト 1GB・公開に 10 分まで:docs.github.com/pages/getting-started-with-github-pages/github-pages-limits)。リポジトリ直下に `_config.yml` を置き、最新の 5 版・入口・アイコンなどだけを出す(約 106MB。古い版・samples・data・docs・tools・tests・patches はリポジトリには残る)。版ができたら毎回 `python3 sumo_manager/tools/pagescfg.py` で作り直す(CLAUDE.md にも書いた)。push のあと `gh api repos/mk70dog/sumo/actions/runs?per_page=1` で成功を確かめる。
 - **v332 で確かめてもらうこと**:iPad で、力士の札の絵が年齢・体重・関取で替わるか、同じ部屋で同じ顔がいないか。11 回目の絵は上段 2 枚の肌が濃い・筋肉がやや目立つ(直すなら同じチャットで頼み直し、届いたら v11.jpg を替えて mkvari335.py を回す)。
 - **v331 で確かめてもらうこと**:iPad で投げ技の動画(上手投げ=大きく、小手投げ・捻り=控えめに横を向く)と、行司が力士に重ならないか。
 - **v330 で確かめてもらうこと**:iPad で、はたき込み・引き落とし・肩透かし・突き落としの動画。
