@@ -118,6 +118,6 @@ for r in range(50):
 open('docs/gemini_age368.txt','w',encoding='utf-8').write(''.join(out))
 import os
 _D=json.load(open('data/gem368_drawn.json',encoding='utf-8')) if os.path.exists('data/gem368_drawn.json') else {}
-json.dump([dict({k:p[k] for k in ['id','country','region','build','bname','h','w','skin','face','expr']},**({'drawn':_D[p['id']]} if p['id'] in _D else {})) for p in people],open('data/gem368_people.json','w',encoding='utf-8'),ensure_ascii=False,indent=0)
+json.dump([dict({k:p[k] for k in ['id','country','region','build','bname','h','w','skin','face','expr','look','hair','mage']},**({'drawn':_D[p['id']]} if p['id'] in _D else {})) for p in people],open('data/gem368_people.json','w',encoding='utf-8'),ensure_ascii=False,indent=0)
 from collections import Counter
 print(Counter(p['build'] for p in people)); print(Counter(p['region'] for p in people))
