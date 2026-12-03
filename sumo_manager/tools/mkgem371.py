@@ -38,7 +38,9 @@ def person(tag,p):
     d=p.get('drawn') or {};b=d.get('build',p['build']);w=d.get('w',p['w'])
     who='日本の力士' if p['country']=='日本' else p['country']+'から来た力士'
     hair=p['hair'];mage=p['mage']
-    return '【%s:%s】\n・体つき:%s。身長 %dcm。体重は 上 %dkg → 下 %dkg くらい。%s。\n・この人の顔:%s。%s。肌は%s。ふだんの表情:%s。\n・髪:上は%s(まげなし)。下は%sのちょんまげ。\n'%(tag,who,p['bname'] if not d else d['bname'],p['h'],w[0],w[1],B[b],p['look'],p['face'],p['skin'],p['expr'],hair,mage)
+    extra=''
+    if w[0]<105: extra='・上の段も、やせた少年ではなく肉づきのよい大人の体。肩・胸・おなか・太ももに厚みを出し、まわしの上におなかが少しのる。顔も大人の顔(子どもの顔・出っ歯にしない)。\n'
+    return '【%s:%s】\n・体つき:%s。身長 %dcm。体重は 上 %dkg → 下 %dkg くらい。%s。\n・この人の顔:%s。%s。肌は%s。ふだんの表情:%s。\n・髪:上は%s(まげなし)。下は%sのちょんまげ。\n%s'%(tag,who,p['bname'] if not d else d['bname'],p['h'],w[0],w[1],B[b],p['look'],p['face'].replace('前歯がのぞく','口が大きめ'),p['skin'],p['expr'],hair,mage,extra)
 out=[head]
 S=L[40:]
 for r in range(0,len(S),3):
