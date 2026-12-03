@@ -50,7 +50,7 @@ COMMON='''絵の中にも外にも、文字・数字・説明は一つも書か�
 '''
 def person(tag,p):
     d=p.get('drawn') or {};b=d.get('build',p['build']);w=d.get('w',p['w'])
-    who='日本の力士' if p['country']=='日本' else p['country']+'から来た力士'
+    who='日本の力士(日本人。外国の人の顔や肌にしない)' if p['country']=='日本' else p['country']+'から来た力士'
     hair=p['hair'];mage=p['mage']
     extra=''
     face=p['face'].replace('前歯がのぞく','口が大きめ')+'。肌は'+p['skin']+'。ふだんの表情:'+p['expr']
