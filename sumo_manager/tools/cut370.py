@@ -2,8 +2,12 @@
 import sys, json
 from PIL import Image
 import numpy as np
-src,k=sys.argv[1],int(sys.argv[2])
-L=json.load(open('data/src/yk370/list.json',encoding='utf-8'));G=L[(k-1)*10:k*10]
+src,ks=sys.argv[1],sys.argv[2]
+L=json.load(open('data/src/yk370/list.json',encoding='utf-8'))
+if ks.startswith('z'):
+    k=int(ks[1:]);G=L[20+(k-1)*5:20+k*5]
+else:
+    k=int(ks);G=L[(k-1)*10:k*10]
 im=Image.open(src).convert('RGB');a=np.asarray(im).astype(int);light=(a.min(axis=2)>225)
 def runs(v,th,mn):
     r=[];s=None
