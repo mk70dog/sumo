@@ -13,7 +13,7 @@ def segs(v,th,mn):
     return out
 cols=segs((a<225).mean(0),0.5,100);print(cols)
 for j,(x0,x1) in enumerate(cols):
-    rows=segs((a[:,x0:x1]<225).mean(1),0.6,200);print(j,rows)
+    rows=segs((a[:,x0:x1]<242).mean(1),0.6,200);print(j,rows)
     if j not in take: continue
     for k,(y0,y1) in enumerate(rows[:2]):
         im.crop((x0,y0,x1,y1)).save('data/src/age368/p%03d_%d.jpg'%(first+j,k+1),quality=92)
