@@ -27,6 +27,9 @@
 3. claude.ai のプロジェクト「sumo」に引き継ぎ資料の新版を保存し、`claude/00_再開手順.md` の「最新版」の行を更新する。
 4. ダルマさんに本体と引き継ぎ資料のファイルも送る。
 
+## ダルマさんが「ログを見て」と言ったとき(v354〜)
+ゲームの 設定 →「不具合の報告」→「GitHub に送る」で、報告(と保存データ)が `reports` 枝の `reports/日時_v版.txt`(`_save.txt`)に入る。リポジトリ直下で `python3 sumo_manager/tools/readlog.py`(新しい 1 件。`3` で 3 件)。保存データは `/tmp/sumo_report_save.json` に戻る(ゲームの localStorage の保存キーに入れれば同じ場面を開ける)。鍵に sumo の書き込み許可がないときは非公開の Gist に入り、番号をもらって `python3 sumo_manager/tools/readlog.py gist 番号`。
+
 ## GitHub に上げられないとき(新しいチャットでよく起きる)
 1. まず `mcp__claude-code-remote__add_repo`(owner `mk70dog`、repo `sumo`、**access は `push`**)。読むだけ(read)で追加すると push できない。
 2. 「許可されない(denied)」と出たら、回り道をせず、ダルマさんに「GitHub の mk70dog/sumo を追加する許可をください」と頼んで、もう一度 add_repo する(2026-11-19 も 1 回目は拒否、2 回目で通った)。
