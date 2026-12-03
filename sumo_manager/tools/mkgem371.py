@@ -53,9 +53,13 @@ def person(tag,p):
     who='日本の力士' if p['country']=='日本' else p['country']+'から来た力士'
     hair=p['hair'];mage=p['mage']
     extra=''
-    if p['id'] in CHM: extra+='・この人だけのくせ(2枚ともわかるように描く。ただし表情はふつうで、漫画のように大げさにしない):%s。\n'%CHM[p['id']]
+    face=p['face'].replace('前歯がのぞく','口が大きめ')+'。肌は'+p['skin']+'。ふだんの表情:'+p['expr']
+    if p['id'] in CHM:
+        # くせと前からの顔の説明がぶつからないよう、くせのある人は顔の説明をくせだけにする(12-04)
+        sk='日焼けした濃い肌' if '色黒' in CHM[p['id']] else p['skin']
+        face='この人だけの特徴(2枚ともわかるように描く。ただし漫画のように大げさにしない):'+CHM[p['id']]+'。肌は'+sk
     if w[0]<105: extra+='・上の段も、やせた少年ではなく肉づきのよい大人の体。肩・胸・おなか・太ももに厚みを出し、まわしの上におなかが少しのる。顔も大人の顔(子どもの顔・出っ歯にしない)。\n'
-    return '【%s:%s】\n・体つき:%s。身長 %dcm。体重は 上 %dkg → 下 %dkg くらい。%s。\n・この人の顔:%s。%s。肌は%s。ふだんの表情:%s。\n・髪:上は%s(まげなし)。下は%sのちょんまげ。\n%s'%(tag,who,p['bname'] if not d else d['bname'],p['h'],w[0],w[1],B[b],p['look'],p['face'].replace('前歯がのぞく','口が大きめ'),p['skin'],p['expr'],hair,mage,extra)
+    return '【%s:%s】\n・体つき:%s。身長 %dcm。体重は 上 %dkg → 下 %dkg くらい。%s。\n・この人の顔:%s。%s。\n・髪:上は%s(まげなし)。下は%sのちょんまげ。\n%s'%(tag,who,p['bname'] if not d else d['bname'],p['h'],w[0],w[1],B[b],p['look'],face,hair,mage,extra)
 out=[head]
 S=L[40:]
 for r in range(0,len(S),3):
