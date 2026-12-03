@@ -116,6 +116,8 @@ for r in range(50):
     out.append('==============================\n第%d回(%s・%s)\n==============================\n'%(r+1,a['id'],b['id']))
     out.append(COMMON+'\n'+person_txt('上の段(1人目)',a)+person_txt('下の段(2人目)',b)+'\n')
 open('docs/gemini_age368.txt','w',encoding='utf-8').write(''.join(out))
-json.dump([{k:p[k] for k in ['id','country','region','build','bname','h','w','skin','face','expr']} for p in people],open('data/gem368_people.json','w',encoding='utf-8'),ensure_ascii=False,indent=0)
+import os
+_D=json.load(open('data/gem368_drawn.json',encoding='utf-8')) if os.path.exists('data/gem368_drawn.json') else {}
+json.dump([dict({k:p[k] for k in ['id','country','region','build','bname','h','w','skin','face','expr']},**({'drawn':_D[p['id']]} if p['id'] in _D else {})) for p in people],open('data/gem368_people.json','w',encoding='utf-8'),ensure_ascii=False,indent=0)
 from collections import Counter
 print(Counter(p['build'] for p in people)); print(Counter(p['region'] for p in people))
