@@ -24,7 +24,7 @@ for(let b=0;b<yrs*6;b++){
   if(g.phase==='train'){
    for(let w=0;w<6&&G().phase==='train';w++){
     g=G();
-    if(process.env.MM==='1'&&g.wk===1&&C.mmAdd){(g.mimiOf||[]).slice(0,2).forEach(o=>{C.mmAdd(o.id);});(g.mimi||[]).forEach(m=>{['kyo','nen','gas','oya'].forEach(k=>{if(rnd()<.5)C.mmAct(m.id,k);});});}
+    if(process.env.MM==='1'&&g.wk===1&&C.mmAdd){(g.mimiOf||[]).slice(0,2).forEach(o=>{C.mmAdd(o.id);});(g.mimi||[]).forEach(m=>{['kyo','nen','gas','oya'].forEach(k=>{if(rnd()<.5)C.mmAct(m.id,k);});});if(C.mmKakeGo){(g.kake||[]).slice(0,2).forEach(k=>C.mmKakeGo(k.id));(g.mimi||[]).forEach(m=>{if(!m.tan){const L=C.mmTanList(m).filter(x=>!x.full);if(L.length){const x=L[Math.floor(rnd()*L.length)];C.mmSetTan(m.id,x.t,x.id);}}if(rnd()<.6)C.mmTaiken(m.id);});}}
     if(g.wk===2&&g.pros&&g.pros.length){for(const p of g.pros.slice(0,4)){if(C.ownAll().length<C.cap()-1)C.offerPros(p.cid,1);}}
     if(BAD){const o=C.ownAll();o.forEach(r=>{r.sh='厳';});G().meSel={auto:0,ids:o.slice(0,2).map(r=>r.id)};}
     C.doWeek();}
@@ -34,7 +34,7 @@ for(let b=0;b<yrs*6;b++){
   g.order.forEach(id=>{const r=g.R[id];if(r.h===0&&!seenOwn.has(id)){seenOwn.add(id);}});
   let guard=0;
   while(g.ev.length&&guard++<50){const e=g.ev[0];stats.ev[e.k]=(stats.ev[e.k]||0)+1;if(e.k==='scand')stats.scand++;const E=C.EVT?C.EVT[e.k]:null;let n=2;try{const c=E&&(typeof E.c==='function'?E.c(e):E.c);n=c?c.length:2;}catch(x){}
-   const i=e.k==='shokei'?0:Math.floor(rnd()*n);C.resolveEv(e.id,i);}
+   if(e.k==='mmTalk'&&C.mmComp&&process.env.MM==='1'){const ks=['','ok','co','dz'];C.mmComp(e.mid,ks[Math.floor(rnd()*4)]);}const i=e.k==='shokei'?0:Math.floor(rnd()*n);C.resolveEv(e.id,i);}
   const own=C.own();
   stats.own.push(own.length);
   stats.atmo.push(C.atmo());
@@ -51,6 +51,6 @@ const hist=a=>{const h=[0,0,0,0,0];a.forEach(x=>h[Math.min(4,Math.floor(x/20))]+
 const out={file,yrs,seed:seedS,err:stats.err,errs:stats.errs,sec:Math.round((Date.now()-t0)/1000),
  yokoAvg:+mean(stats.yoko).toFixed(2),yoko0:Math.round(stats.yoko.filter(x=>x===0).length*100/stats.yoko.length),
  ownAvg:+mean(stats.own).toFixed(1),trAvg:+mean(stats.tr).toFixed(1),trHist:hist(stats.tr),atmo:+mean(stats.atmo).toFixed(1),jin:stats.jin.length?+mean(stats.jin).toFixed(1):null,
- ownRetired:own.length,mm:(()=>{const R=Object.values(g.R);return {mimi:(g.mimi||[]).length,joined:R.filter(r=>r.mimi).length,st:g.mmSt,yak:R.filter(r=>r.yaks&&r.yaks.length).length,yakBad:R.filter(r=>(r.fuW||'').indexOf('約束')>=0).length};})(),scand:stats.scand,ev:stats.ev,heyaN:g.heya.length,total:g.order.length,money:Math.round(g.money)};
+ ownRetired:own.length,mm:(()=>{const R=Object.values(g.R);return {mimi:(g.mimi||[]).length,joined:R.filter(r=>r.mimi).length,st:g.mmSt,yak:R.filter(r=>r.yaks&&r.yaks.length).length,kk:R.filter(r=>r.kk).length,tan:(g.mimi||[]).filter(m=>m.tan).length,yakBad:R.filter(r=>(r.fuW||'').indexOf('約束')>=0).length};})(),scand:stats.scand,ev:stats.ev,heyaN:g.heya.length,total:g.order.length,money:Math.round(g.money)};
 if(g.st16)out.st16=g.st16;if(g.yfin)out.yfin=g.yfin.map(x=>[x.i-x.o,x.m]);out.over=!!g.over;out.supC=g.supC;out.sup=g.sup;out.chi=g.chi;
 console.log(JSON.stringify(out));
