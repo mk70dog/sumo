@@ -59,6 +59,7 @@ def person(tag,p):
         sk='日焼けした濃い肌' if '色黒' in CHM[p['id']] else p['skin']
         face='この人だけの特徴(2枚ともわかるように描く。ただし漫画のように大げさにしない):'+CHM[p['id']]+'。肌は'+sk
     if w[0]<105: extra+='・上の段も、やせた少年ではなく肉づきのよい大人の体。肩・胸・おなか・太ももに厚みを出し、まわしの上におなかが少しのる。顔も大人の顔(子どもの顔・出っ歯にしない)。\n'
+    if p['country']=='モンゴル': extra+='・モンゴルの人はアジアの顔(黒い目・まっすぐな黒髪)。ヨーロッパの顔や巻き毛・茶色の髪にしない。\n'
     return '【%s:%s】\n・体つき:%s。身長 %dcm。体重は 上 %dkg → 下 %dkg くらい。%s。\n・この人の顔:%s。%s。\n・髪:上は%s(まげなし)。下は%sのちょんまげ。\n%s'%(tag,who,p['bname'] if not d else d['bname'],p['h'],w[0],w[1],B[b],p['look'],face,hair,mage,extra)
 out=[head]
 S=L[40:]
