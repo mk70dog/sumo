@@ -9,7 +9,7 @@ const store={};
 const ctx={console,Math:Object.create(Math),localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=v;},removeItem:k=>{delete store[k];}},document:{documentElement:{style:{setProperty(){}}},querySelector:()=>null,getElementById:()=>null},window:{},setTimeout,JSON,Date};
 ctx.Math.random=rnd;ctx.window=ctx;
 vm.createContext(ctx);
-code+='\n;globalThis.__get=()=>G;globalThis.__set=g=>{G=g;};globalThis.__X={own,ownAll,EVT,me};';
+code+='\n;globalThis.__get=()=>G;globalThis.__set=g=>{G=g;};globalThis.__X={own,ownAll,EVT,me,mmAdd:typeof mmAdd==\'function\'?mmAdd:null,mmAct:typeof mmAct==\'function\'?mmAct:null};';
 vm.runInContext(code,ctx);
 const C=new Proxy(ctx,{get:(t,k)=>(t.__X&&k in t.__X)?t.__X[k]:t[k]});
 C.newGameReal(heya||'高田川');const BAD=process.env.BAD==='1';
@@ -24,6 +24,7 @@ for(let b=0;b<yrs*6;b++){
   if(g.phase==='train'){
    for(let w=0;w<6&&G().phase==='train';w++){
     g=G();
+    if(process.env.MM==='1'&&g.wk===1&&C.mmAdd){(g.mimiOf||[]).slice(0,2).forEach(o=>{C.mmAdd(o.id);});(g.mimi||[]).forEach(m=>{['kyo','nen','gas','oya'].forEach(k=>{if(rnd()<.5)C.mmAct(m.id,k);});});}
     if(g.wk===2&&g.pros&&g.pros.length){for(const p of g.pros.slice(0,4)){if(C.ownAll().length<C.cap()-1)C.offerPros(p.cid,1);}}
     if(BAD){const o=C.ownAll();o.forEach(r=>{r.sh='厳';});G().meSel={auto:0,ids:o.slice(0,2).map(r=>r.id)};}
     C.doWeek();}
@@ -50,6 +51,6 @@ const hist=a=>{const h=[0,0,0,0,0];a.forEach(x=>h[Math.min(4,Math.floor(x/20))]+
 const out={file,yrs,seed:seedS,err:stats.err,errs:stats.errs,sec:Math.round((Date.now()-t0)/1000),
  yokoAvg:+mean(stats.yoko).toFixed(2),yoko0:Math.round(stats.yoko.filter(x=>x===0).length*100/stats.yoko.length),
  ownAvg:+mean(stats.own).toFixed(1),trAvg:+mean(stats.tr).toFixed(1),trHist:hist(stats.tr),atmo:+mean(stats.atmo).toFixed(1),jin:stats.jin.length?+mean(stats.jin).toFixed(1):null,
- ownRetired:own.length,scand:stats.scand,ev:stats.ev,heyaN:g.heya.length,total:g.order.length,money:Math.round(g.money)};
+ ownRetired:own.length,mm:(()=>{const R=Object.values(g.R);return {mimi:(g.mimi||[]).length,joined:R.filter(r=>r.mimi).length,st:g.mmSt,yak:R.filter(r=>r.yaks&&r.yaks.length).length,yakBad:R.filter(r=>(r.fuW||'').indexOf('約束')>=0).length};})(),scand:stats.scand,ev:stats.ev,heyaN:g.heya.length,total:g.order.length,money:Math.round(g.money)};
 if(g.st16)out.st16=g.st16;if(g.yfin)out.yfin=g.yfin.map(x=>[x.i-x.o,x.m]);out.over=!!g.over;out.supC=g.supC;out.sup=g.sup;out.chi=g.chi;
 console.log(JSON.stringify(out));
