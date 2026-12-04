@@ -1,0 +1,4 @@
+/* v385 上のタブ(9 個)を横いっぱいに均等に広げる(ダルマさん「メインタブの右側に隙間がある。各タブを均等に広げてスペースをなくす」)。10 列の枠に 9 個で、右に 1 つ分すき間が出ていた。横 2 段になる幅では 5 個+4 個で、下の段も横いっぱいに */
+#nav{display:flex!important;flex-wrap:wrap}
+#nav>button{flex:1 1 0;min-width:0}
+@media (max-width:900px){#nav>button{flex:1 1 calc(20% - 6px)}}
