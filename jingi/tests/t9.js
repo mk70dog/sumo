@@ -12,7 +12,7 @@ const {chromium}=require('playwright');
   const r=await p.evaluate(()=>({p:JINGI.S.player,g:JINGI.S.gurentai,town:JINGI.S.town,boss:JINGI.S.members[0].name,bar:document.getElementById('bar').style.visibility}));
   await p.evaluate(()=>JINGI.go({screen:'gumi'}));await p.screenshot({path:'./gumiC_'+nm+'.png'});
   // B を画面から
-  await p.evaluate(()=>JINGI.startScreen());await p.click('text=B. 組から独立する');await p.click('text=村岡組');
+  await p.evaluate(()=>JINGI.startScreen());await p.click('text=B. 大きな組から独立する');await p.click('text=村岡組');
   await p.fill('#inName','新井組');
   p.on('dialog',d=>d.accept());
   await p.click('text=この始め方で始める');

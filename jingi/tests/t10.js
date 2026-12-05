@@ -5,8 +5,8 @@ const {chromium}=require('playwright');
  const p=await b.newPage({viewport:{width:1133,height:744}});
  const errs=[];p.on('pageerror',e=>errs.push(String(e)));
  await p.goto('file:///home/claude/sumo/jingi/'+(process.env.F||'jingi_v05.html'));
- const opts=[{type:'A',gang:'hirono'},{type:'A',gang:'yamamori'},{type:'A',gang:'doi'},{type:'A',gang:'ueda'},{type:'A',gang:'muraoka'},{type:'A',gang:'otomo_r'},
-   {type:'B',parent:'yamamori'},{type:'B',parent:'muraoka'},{type:'C',town:'hiro'},{type:'C',town:'kure'}];
+ const opts=[{type:'A',gang:'hirono'},{type:'A',gang:'ueda'},{type:'A',gang:'shinkai'},
+   {type:'B',parent:'yamamori'},{type:'B',parent:'doi'},{type:'B',parent:'muraoka'},{type:'B',parent:'otomo_r'},{type:'C',town:'hiro'},{type:'C',town:'kure'}];
  for(const o of opts){
   const r=await p.evaluate(o=>{const out=[];for(let s=1;s<=20;s++)out.push(JINGI.autoplay(320,s,false,o));return out},o);
   const bad=r.filter(x=>x.errs.length);
