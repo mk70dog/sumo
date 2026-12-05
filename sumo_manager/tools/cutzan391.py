@@ -14,7 +14,10 @@ def runs(v, th, mn):
     return [x for x in r if x[1] - x[0] > mn]
 R = runs(light.mean(axis=1), 0.5, 200); n = 0
 for (y0, y1) in R:
-    for (x0, x1) in runs(light[y0:y1].mean(axis=0), 0.7, 60):
+    C = runs(light[y0:y1].mean(axis=0), 0.7, 60)
+    if len(R) == 1 and len(C) != len(G):  # すき間が細くて分かれないときは、横幅を人数で等分する
+        a0, a1 = C[0][0], C[-1][1]; w = (a1 - a0) / len(G); C = [(round(a0 + i * w) + 4, round(a0 + (i + 1) * w) - 4) for i in range(len(G))]
+    for (x0, x1) in C:
         if n < len(G): im.crop((x0, y0, x1, y1)).save('data/src/age368/%s_z.jpg' % G[n], quality=90)
         n += 1
 print('cards', n, 'expected', len(G), G)
