@@ -156,3 +156,4 @@
 - 広島・新天地:大正10年に堀川町にできた繁華街、劇場・映画館・カフェが集まった(広島県立文書館 https://www.pref.hiroshima.lg.jp/uploaded/attachment/76355.pdf)
 - 流川・薬研堀:中四国最大の繁華街・歓楽街(広島市資料 https://www.city.hiroshima.lg.jp/_res/projects/default_project/_page_/001/020/454/33960.pdf)
 - 戦後の呉のドックでは軍艦は造っていないため、ジオラマの船は貨物船・漁船・はしけにする(推定に基づく方針)。
+- コーヒー豆の輸入は戦争で途絶え、戦後は1950年(昭和25年)に再開(全日本コーヒー協会「日本のコーヒーの輸入量の推移」 https://www.ajca.or.jp/pdf/data-yunyu-suii2024.pdf)。喫茶店の絵は昭和25年以降の店として描く。
