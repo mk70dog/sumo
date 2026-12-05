@@ -4,7 +4,7 @@ const {chromium}=require('playwright');
  const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--allow-file-access-from-files']});
  const p=await b.newPage({viewport:{width:1133,height:744}});
  const errs=[];p.on('pageerror',e=>errs.push(String(e)));
- await p.goto('file:///home/claude/sumo/jingi/jingi_v01.html');
+ await p.goto('file:///home/claude/sumo/jingi/'+(process.env.F||'jingi_v02.html')+'');
  await p.evaluate(()=>{localStorage.clear();JINGI.newGame();for(let i=0;i<14;i++)document.getElementById('bNext').click()});
  const before=await p.evaluate(()=>document.getElementById('date').textContent+' '+document.getElementById('money').textContent);
  await p.reload();

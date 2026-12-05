@@ -7,7 +7,7 @@ const sizes=[['ipadmini_yoko',1133,744],['ipadmini_tate',744,1133],['phone_yoko'
   const p=await b.newPage({viewport:{width:w,height:h}});
   const errs=[];p.on('pageerror',e=>errs.push(String(e)));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
   p.on('requestfailed',r=>errs.push('failed '+r.url()));
-  await p.goto('file:///home/claude/sumo/jingi/jingi_v01.html');
+  await p.goto('file:///home/claude/sumo/jingi/'+(process.env.F||'jingi_v02.html')+'');
   await p.evaluate(()=>{localStorage.clear();JINGI.newGame();JINGI.render()});
   const screens=[{screen:'zentai'},{screen:'town',town:'kure'},{screen:'town',town:'hiro'},{screen:'hako'},{screen:'gumi'}];
   await p.evaluate(()=>0);
