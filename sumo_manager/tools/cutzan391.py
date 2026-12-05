@@ -13,6 +13,8 @@ def runs(v, th, mn):
     if s is not None: r.append((s, len(v)))
     return [x for x in r if x[1] - x[0] > mn]
 R = runs(light.mean(axis=1), 0.5, 200); n = 0
+if len(R) == 1 and (len(G) > 5 if 'G' in globals() else True) and (R[0][1] - R[0][0]) > 1.2 * (light.shape[1] / 5) * 2:  # 2 段がくっついているときは、真ん中のいちばん白い行で分ける
+    y0, y1 = R[0]; m = light.mean(axis=1); a_ = y0 + int((y1 - y0) * .4); b_ = y0 + int((y1 - y0) * .6); cut = a_ + int(m[a_:b_].argmax()); R = [(y0, cut), (cut + 1, y1)]
 for (y0, y1) in R:
     C = runs(light[y0:y1].mean(axis=0), 0.7, 60)
     want = min(5, len(G) - n) if len(R) > 1 else len(G)
