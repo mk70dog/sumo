@@ -39,13 +39,13 @@ JS = r'''<script>
    if(GI[r.gq].y)f.insertAdjacentHTML('beforeend','<div class="gpt"><button class="'+(YK?'':'on')+'" onclick="gpYK(0,'+id+')">まわし</button><button class="'+(YK?'on':'')+'" onclick="gpYK(1,'+id+')">浴衣</button></div>');
    const box=document.querySelector('#mbox');const tab=box.querySelector('.tabs,.mtabs')||box.children[2];
    const h='<div class="gpstg"><h3>'+esc(r.n)+'の歩み <span class="mute" style="font-size:11px">(いまの絵に枠。まだ来ていない時期はうすく)</span></h3><div class="row">'+ST.filter(t=>GI[r.gq][t[0]]).map(t=>'<figure class="'+(t[0]===s?'now':'')+'"><img src="'+GI[r.gq][t[0]]+'"><figcaption>'+t[1]+'</figcaption></figure>').join('')+'</div></div>';
-   f.parentElement.insertAdjacentHTML('afterend',h);}catch(e){console.error(e)}return x;};
+   const rt=box.querySelector('.rtabs');if((UI.rtab||0)===2&&rt)rt.insertAdjacentHTML('afterend',h);/* 歩みの絵は「記録」タブに(ダルマさん「あゆみ画像は記録タブで表示」) */}catch(e){console.error(e)}return x;};
  window.gpYK=function(v,id){YK=v;showR(id);};
  window.addEventListener('load',()=>setTimeout(()=>{try{localStorage.clear();localStorage.setItem('sumoSkin','urushik');newGameReal('木瀬');UI.title=0;UI.start=0;G.ev=[];nextCycle();
   const ks=Object.keys(GI);const F=own().filter(r=>!(typeof PIMG!=='undefined'&&PIMG[r.n]));F.forEach((r,i)=>{r.gq=ks[i%ks.length];});
   const a=F.find(r=>r.d<=2)||F[0];if(a){a.gq='p183';a.d=1;}const b=F.find(r=>r!==a&&r.d>=3);if(b){b.gq='p120';b.join=G.bnum-8;}
   save();UI.view='rikishi';render();document.querySelectorAll('details.kacc').forEach(d=>d.open=true);render();
-  if(T==='card'&&a)showR(a.id);if(T==='yukata'&&a){YK=1;showR(a.id);}if(T==='stages'&&b)showR(b.id);if(T==='real'){const c=own().find(r=>YKR[r.n]);if(c){YK=1;showR(c.id);}}setTimeout(()=>{document.querySelectorAll('.card[onclick^="showR("]').forEach(c=>{const m=c.getAttribute('onclick').match(/showR\((\d+)/);const r=G.R[+m[1]];if(r&&r.gq){const f=c.querySelector('.rkf');if(f){f.classList.add('gp');f.style.backgroundImage='url('+gpPic(r)+')';}}});},50);window.__ok=1;}catch(e){console.error(e);window.__err=String(e)}},300));})();
+  if(T==='card'&&a)showR(a.id);if(T==='yukata'&&a){YK=1;showR(a.id);}if(T==='stages'&&b){UI.rtab=2;showR(b.id);}if(T==='stages2'&&a){UI.rtab=2;showR(a.id);}if(T==='real'){const c=own().find(r=>YKR[r.n]);if(c){YK=1;showR(c.id);}}setTimeout(()=>{document.querySelectorAll('.card[onclick^="showR("]').forEach(c=>{const m=c.getAttribute('onclick').match(/showR\((\d+)/);const r=G.R[+m[1]];if(r&&r.gq){const f=c.querySelector('.rkf');if(f){f.classList.add('gp');f.style.backgroundImage='url('+gpPic(r)+')';}}});},50);window.__ok=1;}catch(e){console.error(e);window.__err=String(e)}},300));})();
 </script>'''
 s = base.replace('</body>', CSS + JS.replace('__G__', json.dumps(G)).replace('__YKR__', json.dumps(YKR)) + '<div style="position:fixed;left:6px;bottom:6px;background:#000c;color:#fff;font:13px sans-serif;padding:4px 8px;border-radius:6px;z-index:9999">見本 scr17:ジェミニの絵を弟子に(20 人分だけ入れた見本)</div></body>', 1)
 s = s.replace('<title>Grand Sumo Manager v386</title>', '<title>見本 scr17</title>', 1)
