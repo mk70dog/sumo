@@ -73,6 +73,7 @@
 | shima_kure_shinchugun_diorama.jpg | 呉・進駐軍の敷地のジオラマ(完成。カマボコ兵舎5棟、軍用トラックとジープ、物資の木箱、遮断機つきの門と見張り小屋。門の外に小さな人影) |
 | shima_kure_kojo_diorama.jpg | 呉・東の工場と長屋のジオラマ(完成。赤レンガ工場と煙突の煙、長屋、山の斜面の段々の家。洗濯物などの小物は控えめ) |
 | shima_kure_yamate_diorama.jpg | 呉・山手の住宅のジオラマ(完成。石垣の段々、洗濯物、畑、塀のある屋敷。左上に模型を置いた部屋の壁が写っている) |
+| shima_hiro_ekimae_diorama.jpg | 広島・駅前闇市のジオラマ(完成。駅、蒸気機関車、客車、川と鉄橋。家並みがしっかりしていて、闇市のバラックらしさは呉より弱い) |
 | shima_kure_yamate_diorama_trim.jpg | 同じ絵の左上の壁を切り落として 16:9 に戻したもの(こちらを使う) |
 | jimusho_gaikan.jpg | 組事務所の外観(ジオラマ風、2階下の白紙の看板に組名を入れる。位置 55 / 28) |
 | jimusho_naka_tatami.jpg | 最初の事務所の中(畳、長火鉢、神棚、左の壁に白紙の木札6枚=組員の序列札)。神棚のお札に崩れた線あり |
@@ -109,7 +110,7 @@
 1. (済)事務所の断面図2枚:畳(jimusho_danmen_tatami.jpg)と応接セット(jimusho_danmen_yoru.jpg)。組が大きくなると切り替える。
    幹部会などの場面用に、目の高さから撮った写真風の部屋も作れる(依頼文の方向性は決めてある)。
 2. (済)呉の7シマのジオラマがすべて完成。
-3. 広島の6シマのジオラマ化。切り出しは済み(crops/hiro_*_crop.jpg:ekimae=駅前闇市、nagarekawa=流川・薬研堀、minami=歓楽街の南、yakeato=焼け跡、yokogawa=横川・己斐、ujina=宇品港)。駅前闇市の依頼文を渡し済み。
+3. 広島の6シマのジオラマ化。切り出しは済み(crops/hiro_*_crop.jpg:ekimae=駅前闇市、nagarekawa=流川・薬研堀、minami=歓楽街の南、yakeato=焼け跡、yokogawa=横川・己斐、ujina=宇品港)。済:駅前闇市。流川・薬研堀の依頼文を渡し済み。
 4. 人物絵(役名に合わせた架空の顔、劇画調・写真風)。
 5. 設計案 第1版に「実施」をもらって作り始める。
 6. (済)素材を GitHub の mk70dog/sumo の jingi/ に入れた(2026-12-05)。今後できた素材も jingi/assets/ に足していく。
