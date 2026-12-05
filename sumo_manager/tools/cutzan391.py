@@ -2,8 +2,8 @@
 import sys, json
 from PIL import Image
 import numpy as np
-src, k = sys.argv[1], int(sys.argv[2])
-G = json.load(open('data/src/zan391/list.json'))[k - 1]
+src, ks = sys.argv[1], sys.argv[2]
+G = json.load(open('data/src/zan391/list10.json'))[int(ks[1:]) - 1] if ks.startswith('t') else json.load(open('data/src/zan391/list.json'))[int(ks) - 1]  # t1〜 は 10 人ずつの回
 im = Image.open(src).convert('RGB'); a = np.asarray(im).astype(int); light = (a.min(axis=2) > 225)
 def runs(v, th, mn):
     r = []; s = None
@@ -15,8 +15,9 @@ def runs(v, th, mn):
 R = runs(light.mean(axis=1), 0.5, 200); n = 0
 for (y0, y1) in R:
     C = runs(light[y0:y1].mean(axis=0), 0.7, 60)
-    if len(R) == 1 and len(C) != len(G):  # すき間が細くて分かれないときは、横幅を人数で等分する
-        a0, a1 = C[0][0], C[-1][1]; w = (a1 - a0) / len(G); C = [(round(a0 + i * w) + 4, round(a0 + (i + 1) * w) - 4) for i in range(len(G))]
+    want = min(5, len(G) - n) if len(R) > 1 else len(G)
+    if len(C) != want:  # すき間が細くて分かれないときは、横幅を人数で等分する
+        a0, a1 = C[0][0], C[-1][1]; w = (a1 - a0) / want; C = [(round(a0 + i * w) + 4, round(a0 + (i + 1) * w) - 4) for i in range(want)]
     for (x0, x1) in C:
         if n < len(G): im.crop((x0, y0, x1, y1)).save('data/src/age368/%s_z.jpg' % G[n], quality=90)
         n += 1
