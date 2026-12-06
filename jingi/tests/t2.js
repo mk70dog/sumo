@@ -30,6 +30,7 @@ const sizes=[['ipadmini_yoko',1133,744],['ipadmini_tate',744,1133],['phone_yoko'
   // 操作:月を進める・殴りこみ
   await p.evaluate(()=>{for(let i=0;i<3;i++)document.getElementById('bNext').click()});
   await p.evaluate(()=>JINGI.go({screen:'shima',id:'k_yamiichi'}));
+  await p.evaluate(()=>{const y=document.querySelector('.yoji');if(y&&!document.querySelector('.atk'))y.click()});
   await p.evaluate(()=>{document.querySelectorAll('.atk').forEach(e=>e.checked=true);[...document.querySelectorAll('#panel button')].find(b=>b.textContent.startsWith('殴りこむ')).click()});
   const after=await p.evaluate(()=>document.getElementById('panel').textContent.slice(0,80));
   console.log(nm,'screens',screens.length,'badImg',badImg,'overflow',overflow,'attack:',after,'errors',errs);

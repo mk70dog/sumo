@@ -42,6 +42,7 @@ const F=process.env.F||'jingi_v09.html';
   const tgt=await q.evaluate(()=>JINGI.SHIMA_DEF.find(d=>d.town==='kure'&&JINGI.S.shima[d.id].owner&&JINGI.S.shima[d.id].owner!==JINGI.S.player&&JINGI.S.shima[d.id].owner!=='gq').id);
   for(let k=0;k<4;k++){
     await q.evaluate(id=>JINGI.go({screen:'shima',id}),tgt);
+    await q.evaluate(()=>{const y=document.querySelector('.yoji');if(y&&!document.querySelector('#panel .atk'))y.click()});
     const btn=q.locator('#panel button',{hasText:'殴りこむ'});
     const dis=await btn.isDisabled();
     if(dis){out.push('手番0で殴りこみ不可 ok(k='+k+')');break}
