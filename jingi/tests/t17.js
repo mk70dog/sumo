@@ -8,7 +8,7 @@ const F=process.env.F||'jingi_v10.html';
  for(const [nm,w,h] of [['ipadmini_yoko',1133,744],['ipadmini_tate',744,1133],['phone_yoko',844,390]]){
   const q=await (await b.newContext({viewport:{width:w,height:h}})).newPage();q.on('pageerror',e=>errs.push(nm+' '+e));
   await q.goto(base+F);await q.evaluate(()=>localStorage.clear());await q.reload();
-  await q.locator('.ttlb button',{hasText:'はじめから'}).click();
+  if(await q.locator('.tmi').count()){await q.locator('.tmi',{hasText:'一人で'}).click();await q.locator('.tmi',{hasText:'小さな組の組長'}).click()}else await q.locator('.ttlb button',{hasText:'はじめから'}).click();
   await q.locator('#panel button',{hasText:'A. 小さな組を選ぶ'}).click();
   await q.locator('#panel button',{hasText:'広能組'}).click();
   await q.locator('#panel button',{hasText:'この始め方で始める'}).click();

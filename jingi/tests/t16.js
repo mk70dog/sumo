@@ -10,8 +10,8 @@ const F=process.env.F||'jingi_v09.html';
   await p.goto(base+'jingi_v08.html');
   const a=await p.evaluate(()=>{localStorage.clear();JINGI.autoplay(20,1,false,{type:'A',gang:'hirono'});const S=JINGI.S;localStorage.setItem('jingi_save_v08',JSON.stringify(S));return {y:S.y,m:S.m,money:S.money,over:S.gameover}});
   await p.goto(base+F);
-  const t=await p.evaluate(()=>({btn:[...document.querySelectorAll('.ttlb button')].map(x=>x.textContent)}));
-  await p.locator('.ttlb button',{hasText:'つづきから'}).click();
+  const t=await p.evaluate(()=>({btn:[...document.querySelectorAll('.ttlb button,.tmi .tml')].map(x=>x.textContent)}));
+  if(await p.locator('.tmi').count())await p.locator('.tmi',{hasText:'続きから'}).click();else await p.locator('.ttlb button',{hasText:'つづきから'}).click();
   const c=await p.evaluate(()=>{const S=JINGI.S;return {y:S.y,m:S.m,jun:S.jun,money:S.money,teban:S.teban,towns:S.towns,date:document.getElementById('date').textContent}});
   console.log('v08→v09',JSON.stringify(a),'→',JSON.stringify(c),t.btn.join('/'),(a.y===c.y&&a.m===c.m&&a.money===c.money&&c.jun===0)?'ok':'NG');
  }
@@ -21,10 +21,10 @@ const F=process.env.F||'jingi_v09.html';
   await q.evaluate(()=>localStorage.clear());await q.reload();
   const out=[];
   // タイトル
-  const tt=await q.evaluate(()=>({t:document.querySelector('.ttl').textContent,btn:[...document.querySelectorAll('.ttlb button')].map(x=>x.textContent).join('/'),bar:getComputedStyle(document.getElementById('bar')).visibility}));
+  const tt=await q.evaluate(()=>({t:(document.querySelector('.ttl')||document.querySelector('.tlogo')).textContent,btn:[...document.querySelectorAll('.ttlb button,.tmi .tml')].map(x=>x.textContent).join('/'),bar:getComputedStyle(document.getElementById('bar')).visibility}));
   out.push('タイトル:'+tt.t+'['+tt.btn+'] 帯'+tt.bar);
   await q.screenshot({path:'/tmp/t16_'+nm+'_title.png'});
-  await q.locator('.ttlb button',{hasText:'はじめから'}).click();
+  if(await q.locator('.tmi').count()){await q.locator('.tmi',{hasText:'一人で'}).click();await q.locator('.tmi',{hasText:'小さな組の組長'}).click()}else await q.locator('.ttlb button',{hasText:'はじめから'}).click();
   // 始め方:呉だけ
   await q.locator('#panel button',{hasText:'B. 大きな組から独立する'}).click();
   const big=await q.evaluate(()=>[...document.querySelectorAll('#panel button')].map(x=>x.textContent).filter(t=>/組(\(|（)/.test(t)).join('/'));
