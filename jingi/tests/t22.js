@@ -18,7 +18,7 @@ const F=process.env.F||'jingi_v15b.html';
  for(const [nm,w,h] of [['ipadmini_yoko',1133,744],['ipadmini_tate',744,1133],['phone_yoko',844,390]]){
   const q=await (await b.newContext({viewport:{width:w,height:h}})).newPage();q.on('pageerror',e=>errs.push(nm+' '+e));
   await q.goto(base+F);await q.evaluate(()=>localStorage.clear());await q.reload();
-  await q.evaluate(()=>{JINGI.newGame({type:'A',gang:'hirono'});for(let i=0;i<60;i++)JINGI.nextJun(true);JINGI.go({screen:'zentai'})});
+  await q.evaluate(()=>{JINGI.newGame({type:'A',gang:'hirono'});for(let i=0;i<60;i++)JINGI.nextJun(true);JINGI.S.evq=[];JINGI.go({screen:'zentai'})});
   await q.click('#bMenu');await q.locator('#panel button',{hasText:'年表'}).click();
   const t=await q.evaluate(()=>({h3:document.querySelector('#panel h3').textContent,years:[...document.querySelectorAll('#panel div')].filter(d=>/^昭和\d+年$/.test(d.textContent)).map(d=>d.textContent).join(','),lines:document.querySelectorAll('#panel div').length}));
   await q.screenshot({path:'/tmp/t22_'+nm+'.png'});
