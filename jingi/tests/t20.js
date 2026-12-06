@@ -38,7 +38,7 @@ const F=process.env.F||'jingi_v14.html';
   out.push('顔を出す:'+sh0+'→'+await q.evaluate(()=>JINGI.S.d.shin));
   // 山守と七人
   await q.click('#bMenu');await q.locator('#panel button',{hasText:'山守と七人'}).click();
-  out.push('山守と七人:'+await q.evaluate(()=>[...document.querySelectorAll('#panel tr')].slice(1).map(r=>r.children[0].textContent+':'+r.children[1].textContent).join(' ')));
+  out.push('山守と七人:'+await q.evaluate(()=>(document.querySelector('#panel .hcell')?[...document.querySelectorAll('#panel .hcell')].map(c=>c.dataset.name+':'+c.querySelector('div').textContent.split('・')[0]):[...document.querySelectorAll('#panel tr')].slice(1).map(r=>r.children[0].textContent+':'+r.children[1].textContent)).join(' ')));
   await q.screenshot({path:'/tmp/t20_'+nm+'_hachi.png'});
   // のれん分け
   await q.evaluate(()=>{const S=JINGI.S;S.d.shin=85;S.d.me=99;S.teban=2;JINGI.go({screen:'gumi'})});
