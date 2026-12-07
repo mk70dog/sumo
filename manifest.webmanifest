@@ -1,6 +1,6 @@
 {
-  "name": "sumo manager",
-  "short_name": "sumo manager",
+  "name": "It's a Sumo World",
+  "short_name": "It's a Sumo World",
   "id": "/sumo/",
   "start_url": "/sumo/",
   "scope": "/sumo/",
