@@ -11,7 +11,7 @@ with sync_playwright() as p:
   ids=pg.evaluate("FX.tests.map(t=>t.id)")
   for i in range(n):
     if ONLY and not any(ids[i].startswith(o) for o in ONLY):continue
-    try:r=pg.evaluate("(i)=>{const t=FX.tests[i];const x=FX.run(t,[11,22,33]);x.c=t.c;x.n=t.n;x.e=t.e;return x;}",i)
+    try:r=pg.evaluate("(i)=>{const t=FX.tests[i];const x=FX.run(t,t.sd||[11,22,33]);x.c=t.c;x.n=t.n;x.e=t.e;return x;}",i)
     except Exception as e: r={'id':i,'err':str(e)[:200],'ok':False}
     res.append(r);print(('OK ' if r.get('ok') else 'NG ')+json.dumps(r,ensure_ascii=False),flush=True)
   br.close()
