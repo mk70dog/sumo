@@ -1,0 +1,34 @@
+# 食いちがいのチェック(v481〜毎回):同じことを出している場所どうしが合っているか。
+# 留守:親方が新弟子に会いに行く/部屋付き親方が海外スカウト → 名札掛け・稽古タブの手薄の帯・新弟子タブの予定・予定表のます目がそろって「不在」、次の週にそろって戻る。
+import sys, asyncio, json
+from playwright.async_api import async_playwright
+f=sys.argv[1]
+async def main():
+    async with async_playwright() as p:
+        b=await p.chromium.launch();bad=[]
+        for nm,w,h in [('ipadL',1180,820),('phone',390,844)]:
+            pg=await b.new_page(viewport={'width':w,'height':h});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+            await pg.goto('file://'+f);await pg.wait_for_timeout(1200)
+            r=await pg.evaluate("""()=>{localStorage.clear();newGameReal('高田川');UI.title=0;UI.start=0;const ev=()=>{while(G.ev.length)resolveEv(G.ev[0].id,0);};ev();G.money+=1000;
+              const co=G.staff.find(s=>s.role==='co');const cn=co.n.replace(/^元・/,'');
+              const look=()=>{const o={};for(let k=0;k<5;k++){try{closeM()}catch(e){}}
+                go('home');for(let k=0;k<5;k++){try{closeM()}catch(e){}}const nf=[...document.querySelectorAll('.nf')];o.nfOy=!!(nf[0]&&nf[0].classList.contains('out'));const nc=nf.find(e=>e.textContent.indexOf(cn)>=0);o.nfCo=!!(nc&&nc.classList.contains('out'));
+                go('keiko');const bd=(document.querySelector('.tkband')||{}).textContent||'';o.bandOy=/親方が(不在|外出)/.test(bd);o.bandCo=/部屋付き親方/.test(bd);
+                UI.view='scout';render();const sd=document.querySelector('.sdb');o.sdOy=!!(sd&&sd.querySelector('.d i.o'));
+                o.cellOy=typeof syCell==='function'?!!syCell({id:'oy',t:'oy'},G.bnum,G.wk)[1]:null;o.cellCo=typeof syCell==='function'?!!syCell({id:'s'+co.sid,t:'co'},G.bnum,G.wk)[1]:null;return o;};
+              const out={};out.before=look();
+              const pr=G.pros.find(p=>!p.r.fr&&p.lastV!==vWk());if(pr)trackPros(pr.cid);out.oy=look();
+              fsUI('mn',String(co.sid));fsGo();try{closeM()}catch(e){}out.both=look();
+              ev();doWeek();ev();out.next=look();return out;}""")
+            want={'before':(False,False),'oy':(True,False),'both':(True,True),'next':(False,False)}
+            for k,(oy,cv) in want.items():
+                o=r[k]
+                for key in ['nfOy','bandOy','sdOy','cellOy']:
+                    if o[key] is not None and o[key]!=oy: bad.append('%s %s %s=%s(期待 %s)'%(nm,k,key,o[key],oy))
+                for key in ['nfCo','bandCo','cellCo']:
+                    if o[key] is not None and o[key]!=cv: bad.append('%s %s %s=%s(期待 %s)'%(nm,k,key,o[key],cv))
+            if errs: bad.append(nm+' errors '+str(errs[:3]))
+            await pg.close()
+        await b.close()
+        print('consist OK' if not bad else 'consist NG\n'+'\n'.join(bad))
+asyncio.run(main())
