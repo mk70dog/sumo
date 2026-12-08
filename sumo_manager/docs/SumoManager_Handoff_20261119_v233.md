@@ -676,6 +676,7 @@
 ### 6.0 いま作業中(2026-12-08 12 時。v462 まで公開。次は patch466・v463。
 - **待っているもの**:出来事の挿し絵 14 枚(SCENE:kensa・mage・seki・yusho・danpatsu・kaiken・kega・scout・nyumon・asageiko・dentatsu・zabuton・uchiage・goshugi。720×483)を錦絵で描き直す。依頼書 `docs/gemini_scene462.txt`。届いたら `SCENE[key]` を入れかえる。
 - **ほかの絵の一覧**(本体の中、2026-12-08 に数えた):力士の絵 GI 1124 枚・FACE2 202・PIMG 91・PIMGO 92・スタッフ ST4〜7 など 約 130・VARI 72。場面の絵:SCENE 14、相談の絵 h 11 と conPanel 4(いまも錦絵に近い)、部屋タブの背景 HB_IMG・HBL、本場所の絵 rsFix 3。顔の絵はそろえない案(数が多い)。
+- **部屋タブの背景と番付タブの帯**:依頼書 `docs/gemini_home462.txt`。部屋タブの背景はダルマさん「変更見送り」(12-08)、いまの絵のまま。番付タブの帯(第2枚)は絵が届いたら入れる。
 - **親方の髷**:帯の絵(v462)の親方は髷を結っている。本物の親方は引退で髷を落とすが、ダルマさん「親方まで髷だけどイイよね」。挿し絵の依頼書では親方を短い髪にした。
 - **v460 の字の作り方**:`npm i @fontsource/potta-one @fontsource/noto-sans-jp`。ポッタワンは日本語の分割 woff2(*-400-normal.woff2)を全部 TTF にして `fontTools.merge.Merger` で 1 つに → woff2(vert・vrt2 を残す)→ base64。Noto は 900 の分割から「磻」「靍」だけ subset。ポッタワンにない字がまた出たら、Noto から足す。
 - **見てもらうこと(v460)**:iPad で四股名の字が出るまでの速さ、取組の画面・力士の札(窓)での見え方。
