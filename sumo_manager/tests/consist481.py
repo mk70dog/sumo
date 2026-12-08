@@ -1,5 +1,5 @@
 # 食いちがいのチェック(v481〜毎回):同じことを出している場所どうしが合っているか。
-# 留守:親方が新弟子に会いに行く/部屋付き親方が海外スカウト → 名札掛け・稽古タブの手薄の帯・新弟子タブの予定・予定表のます目がそろって「不在」、次の週にそろって戻る。
+# 留守:親方が新弟子に会いに行く/部屋付き親方が海外スカウト → 名札掛け・稽古タブの手薄の帯・新弟子タブの予定(v483 から部屋付き親方の行も)・予定表のます目がそろって「不在」、次の週にそろって戻る。
 import sys, asyncio, json
 from playwright.async_api import async_playwright
 f=sys.argv[1]
@@ -14,7 +14,7 @@ async def main():
               const look=()=>{const o={};for(let k=0;k<5;k++){try{closeM()}catch(e){}}
                 go('home');for(let k=0;k<5;k++){try{closeM()}catch(e){}}const nf=[...document.querySelectorAll('.nf')];o.nfOy=!!(nf[0]&&nf[0].classList.contains('out'));const nc=nf.find(e=>e.textContent.indexOf(cn)>=0);o.nfCo=!!(nc&&nc.classList.contains('out'));
                 go('keiko');const bd=(document.querySelector('.tkband')||{}).textContent||'';o.bandOy=/親方が(不在|外出)/.test(bd);o.bandCo=/部屋付き親方/.test(bd);
-                UI.view='scout';render();const sd=document.querySelector('.sdb');o.sdOy=!!(sd&&sd.querySelector('.d i.o'));
+                UI.view='scout';render();const sd=document.querySelector('.sdb');const ro=sd&&(sd.querySelector('.pr.oy')||sd);o.sdOy=!!(ro&&ro.querySelector('.d i.o, .d i.f'));const rc=sd&&[...sd.querySelectorAll('.pr.co')].find(e=>e.textContent.indexOf(cn)>=0);o.sdCo=sd&&sd.querySelector('.pr.co')?!!(rc&&rc.querySelector('.d i.o, .d i.f')):null;
                 o.cellOy=typeof syCell==='function'?!!syCell({id:'oy',t:'oy'},G.bnum,G.wk)[1]:null;o.cellCo=typeof syCell==='function'?!!syCell({id:'s'+co.sid,t:'co'},G.bnum,G.wk)[1]:null;return o;};
               const out={};out.before=look();
               const pr=G.pros.find(p=>!p.r.fr&&p.lastV!==vWk());if(pr)trackPros(pr.cid);out.oy=look();
@@ -25,7 +25,7 @@ async def main():
                 o=r[k]
                 for key in ['nfOy','bandOy','sdOy','cellOy']:
                     if o[key] is not None and o[key]!=oy: bad.append('%s %s %s=%s(期待 %s)'%(nm,k,key,o[key],oy))
-                for key in ['nfCo','bandCo','cellCo']:
+                for key in ['nfCo','bandCo','cellCo','sdCo']:
                     if o[key] is not None and o[key]!=cv: bad.append('%s %s %s=%s(期待 %s)'%(nm,k,key,o[key],cv))
             if errs: bad.append(nm+' errors '+str(errs[:3]))
             await pg.close()
