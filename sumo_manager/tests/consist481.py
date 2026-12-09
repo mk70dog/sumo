@@ -29,6 +29,20 @@ async def main():
                     if o[key] is not None and o[key]!=cv: bad.append('%s %s %s=%s(期待 %s)'%(nm,k,key,o[key],cv))
             if errs: bad.append(nm+' errors '+str(errs[:3]))
             await pg.close()
+        # v488 場所ごとの伸び:稽古タブの「この場所」の先場所の合計(G.kbP)と、力士の窓の「この 1 年の伸び」(r.kbY)の最後の場所が同じ
+        pg=await b.new_page(viewport={'width':1180,'height':820});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+        await pg.goto('file://'+f);await pg.wait_for_timeout(1200)
+        r=await pg.evaluate("""()=>{if(typeof kbyHTML!=='function')return {skip:1};localStorage.clear();newGameReal('高田川');UI.title=0;UI.start=0;
+          for(let i=0;i<70;i++){while(G.ev.length)resolveEv(G.ev[0].id,0);if(G.phase==='train')doWeek();else if(G.phase==='basho')advanceDay();else{G.ev=[];nextCycle();}}
+          const P=G.kbP;if(!P)return {np:1};const out=[];own().forEach(r=>{const y=(r.kbY||[]).find(x=>x.b===P.bn);const t=P.t[r.id];if(t==null||!y)return;
+           if(Math.abs(Math.round(t*100)/100-y.t)>0.011)out.push(r.n+' kbP '+t.toFixed(3)+' kbY '+y.t);
+           const d=document.createElement('div');d.innerHTML=kbyHTML(r);const lab=[...d.querySelectorAll('.kbyb>b')].pop();if(!lab||Math.abs(parseFloat(lab.textContent)-y.t)>0.011)out.push(r.n+' 札 '+(lab&&lab.textContent));});
+          return {n:own().length,out};}""")
+        if r.get('np'): bad.append('kby: 先場所の合計がない')
+        elif not r.get('skip'):
+            bad+= ['kby '+x for x in r['out']]
+        if errs: bad.append('kby errors '+str(errs[:3]))
+        await pg.close()
         await b.close()
         print('consist OK' if not bad else 'consist NG\n'+'\n'.join(bad))
 asyncio.run(main())
