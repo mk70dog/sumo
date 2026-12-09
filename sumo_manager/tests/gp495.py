@@ -15,5 +15,5 @@ with sync_playwright() as p:
     G.pros=[];return {inF,inM,hit,pic,rid:r.id,seen:seen.size,s2:[...seen].filter(k=>+k.slice(1)>100).length,meta:Object.keys(window.__GPM).length};}""")
   pg.evaluate("(id)=>{go('rikishi');showR(id)}",R['rid']);pg.wait_for_timeout(800)
   pg.screenshot(path=out+'/gp495.png')
-  print(R,errs[:2]);ok=R['inF']==20 and R['inM']==20 and R['hit']>=10 and R['pic']==[True,True,True] and not errs
+  print(R,errs[:2]);R['ratio']=0;ok=R['inF']==20 and R['inM']==20 and R['hit']>=10 and R['pic']==[True,True,True] and not errs
   print('PASS' if ok else 'BAD');sys.exit(0 if ok else 1)
