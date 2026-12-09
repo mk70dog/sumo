@@ -43,6 +43,17 @@ async def main():
             bad+= ['kby '+x for x in r['out']]
         if errs: bad.append('kby errors '+str(errs[:3]))
         await pg.close()
+        # v494 学校との関係:メディアの学生の記事の札(.msi)と新弟子タブの「学校とのつきあい」の数字が G.rel と同じ
+        pg=await b.new_page(viewport={'width':1180,'height':820});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+        await pg.goto('file://'+f);await pg.wait_for_timeout(1200)
+        r=await pg.evaluate("""()=>{if(typeof mSchHTML!=='function')return {skip:1};localStorage.clear();newGameReal('高田川');UI.title=0;UI.start=0;while(G.ev.length)resolveEv(G.ev[0].id,0);if(!G.ama)amaInit();
+          const L=G.ama.filter(a=>a.kind!=='社').slice(0,3);L.forEach((a,i)=>{G.rel[a.sch]=3+i*9;mAdd('sp',schLabel(a.sch)+'の'+a.n+'の話。',{k:'amaT',aid:a.id,n:a.n,due:G.bnum+6},'');mSchAct(a.sch,'aisatsu');});
+          UI.krT='med';go('kiroku');const out=[];document.querySelectorAll('.msi').forEach(e=>{const n=e.querySelector('.n').textContent,v=+e.querySelector('b').textContent;const k=Object.keys(G.rel).find(x=>schLabel(x)===n);if(Math.round(G.rel[k]||0)!==v)out.push('記事 '+n+' '+v+' G.rel '+G.rel[k]);});
+          UI.view='scout';render();document.querySelectorAll('.skc .cd').forEach(e=>{const n=e.querySelector('.nmx').textContent,v=+e.querySelector('.num').textContent;const k=Object.keys(G.rel).find(x=>schLabel(x)===n);if(k&&Math.round(G.rel[k]||0)!==v)out.push('一覧 '+n+' '+v);});
+          L.forEach(a=>{if(![...document.querySelectorAll('.skc .nmx')].some(e=>e.textContent===schLabel(a.sch)))out.push('一覧にない '+schLabel(a.sch));});return {out};}""")
+        if not r.get('skip'): bad+=['rel '+x for x in r['out']]
+        if errs: bad.append('rel errors '+str(errs[:3]))
+        await pg.close()
         await b.close()
         print('consist OK' if not bad else 'consist NG\n'+'\n'.join(bad))
 asyncio.run(main())
