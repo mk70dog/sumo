@@ -1,5 +1,5 @@
 # GitHub Pages に出さないもの(sumo_manager/tools/pagescfg.py が作る。手で直さない)
-# 最新の 5 版だけ出す:v488, v489, v490, v491, v492
+# 最新の 5 版だけ出す:v489, v490, v491, v492, v493
 exclude:
   - "sumo_manager/samples"
   - "sumo_manager/data"
@@ -477,3 +477,4 @@ exclude:
   - "sumo_manager/sumo_manager_v485.html"
   - "sumo_manager/sumo_manager_v486.html"
   - "sumo_manager/sumo_manager_v487.html"
+  - "sumo_manager/sumo_manager_v488.html"
