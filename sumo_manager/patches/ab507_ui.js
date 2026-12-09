@@ -46,8 +46,8 @@ window.abOpen=function(){if(!G||G.bnum<2)return;const L=abData();
  const sg=v=>(v>0?'+':'')+v.toFixed(1);
  const cards=L.map(x=>'<div class="abrc'+(x.ms.length?' hot':'')+'"><h4>'+esc(x.r.n)+'</h4><div class="rk">'+esc(x.last.rk||'')+' ・ '+x.w+'勝'+x.l+'敗'+(x.ab?x.ab+'休':'')+' ・ '+(x.mv>0?'<span class="up">↑'+x.mv+'枚</span>':x.mv<0?'<span class="dn">↓'+(-x.mv)+'枚</span>':'<span>→</span>')+'</div>'+
   '<div class="rk2">来場所 <b>'+esc(x.r.rk||'')+'</b>'+(x.g!=null?' ・ 伸び <span class="'+(x.g>=0?'up':'dn')+'">'+sg(x.g)+'</span>':'')+'</div>'+
-  x.ms.map(m=>'<span class="mb">★ '+esc(m)+'</span>').join('')+
-  (x.nx?'<div class="nx">次の節目:'+x.nx+'</div><div class="bar"><i style="width:'+Math.max(3,Math.min(100,x.pr))+'%"></i></div>':'')+'<div class="say">'+x.say+'</div></div>').join('');
+  x.ms.map(m=>'<span class="abmb">★ '+esc(m)+'</span>').join('')+
+  (x.nx?'<div class="abnx">次の節目:'+x.nx+'</div><div class="abbar"><i style="width:'+Math.max(3,Math.min(100,x.pr))+'%"></i></div>':'')+'<div class="absay">'+x.say+'</div></div>').join('');
  UI.abOpening=1;openM('<button class="btn sm x" onclick="closeM()">閉じる</button><div class="abm"><h2>'+bname(G.bnum-1)+'の通信簿</h2><div class="sub2">'+esc(me().n)+'部屋 ・ '+bname(G.bnum)+'の番付が出ました</div>'+
   '<div class="sum"><div><b>'+kk+'/'+L.length+'</b><span>勝ち越し</span></div><div><b>'+up+'</b><span>番付が上がる</span></div><div><b>'+nm+'</b><span>節目</span></div><div><b>'+(ga==null?'—':sg(ga))+'</b><span>伸び(平均)</span></div></div>'+
   '<div class="cards">'+cards+'</div><div class="btns" style="margin-top:10px"><button class="btn main" onclick="closeM()">OK</button></div>'+
@@ -103,10 +103,10 @@ const st=document.createElement('style');st.textContent=`
 .abm .abrc.hot{border-color:#e0b44a;box-shadow:0 0 0 1px #e0b44a inset}
 .abm .abrc h4{margin:0;font:bold 16px var(--min);color:#f3e7c9}.abm .rk,.abm .rk2{font-size:12px;opacity:.9}
 .abm .up{color:#7fc48a}.abm .dn{color:#e08a7a}
-.abm .mb{display:inline-block;background:#e0b44a;color:#1a140c;border-radius:9px;padding:0 7px;font-size:11px;font-weight:bold;margin:3px 4px 0 0}
-.abm .nx{font-size:11px;opacity:.85;margin-top:4px}
-.abm .bar{height:8px;border-radius:4px;background:#3d3322;margin:3px 0 2px;position:relative}.abm .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#c9a24a}
-.abm .say{font-size:12px;opacity:.85;margin-top:4px}.abm .note{font-size:11px;opacity:.65;margin:6px 0 0}
+.abm .abmb{display:inline-block;background:#e0b44a;color:#1a140c;border-radius:9px;padding:0 7px;font-size:11px;font-weight:bold;margin:3px 4px 0 0}
+.abm .abnx{font-size:11px;opacity:.85;margin-top:4px}
+.abm .abbar{height:8px;border-radius:4px;background:#3d3322;margin:3px 0 2px;position:relative}.abm .abbar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#c9a24a}
+.abm .absay{font-size:12px;opacity:.85;margin-top:4px}.abm .note{font-size:11px;opacity:.65;margin:6px 0 0}
 @media(max-width:760px){.abm .cards{grid-template-columns:1fr}.abm .sum{grid-template-columns:repeat(2,1fr)}.abgo .big{width:100%}}
 `;document.head.appendChild(st);
 })();
