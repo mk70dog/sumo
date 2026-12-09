@@ -8,7 +8,7 @@ const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
 const html=fs.readFileSync(file,'utf8');let code=html.slice(html.indexOf("'use strict';"),html.indexOf('/* ========== 画面'));
 const store={};const ctx={console,Math:Object.create(Math),localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=v;},removeItem:k=>{delete store[k];}},document:{documentElement:{style:{setProperty(){}}},querySelector:()=>null,getElementById:()=>null},setTimeout};
 ctx.Math.random=rnd;ctx.window=ctx;vm.createContext(ctx);
-vm.runInContext(code+'\n;globalThis.__get=()=>G;globalThis.__X={own,ownAll,EVT,ME,TOSHI,cap,FCOST,ROLE,trackPros,offerPros,offerCost,prosOK,hireStaff,heyaH,potOf,ovr:typeof ovr!=="undefined"?ovr:null,bdBuy:typeof bdBuy!=="undefined"?bdBuy:null,campSet:typeof campSet!=="undefined"?campSet:null,campOpts:typeof campOpts!=="undefined"?campOpts:null};',ctx);
+vm.runInContext(code+'\n;globalThis.__get=()=>G;globalThis.__X={own,ownAll,EVT,ME,TOSHI,cap,FCOST,ROLE,trackPros,offerPros,offerCost,prosOK,hireStaff,coOffer:typeof coOffer!=="undefined"?coOffer:(typeof window!=="undefined"&&window.coOffer)||null,heyaH,potOf,ovr:typeof ovr!=="undefined"?ovr:null,bdBuy:typeof bdBuy!=="undefined"?bdBuy:null,campSet:typeof campSet!=="undefined"?campSet:null,campOpts:typeof campOpts!=="undefined"?campOpts:null};',ctx);
 const C=new Proxy(ctx,{get:(t,k)=>(t.__X&&k in t.__X)?t.__X[k]:t[k]});
 const k=kind||'real:伊勢ヶ濱';
 if(k.startsWith('real:'))C.newGameReal(k.slice(5));else if(k==='new')C.newGame('東雲','東雲','東','四',0,45);else if(k==='dok'){const T=C.TOSHI.find(t=>t[3]!==1&&t[2]==='伊勢ヶ濱')||C.TOSHI.find(t=>t[3]!==1);C.newGameDok(T[0],[]);}
@@ -25,7 +25,7 @@ function smartWeek(){const g=G();
  // 宿舎が足りなければ広げる/ほかの施設
  for(const f of ['shuku','keiko','iryo','shoku']){const lv=g.fac[f];if(lv>=5)continue;const c=C.FCOST[lv];if(f==='shuku'&&C.ownAll().length<C.cap()-1)continue;if(g.money-c>reserve()*1.5){g.money-=c;g.fac[f]++;}}
  // コーチ(部屋付き親方):弟子 6 人に 1 人くらい
- const co=g.staff.filter(s=>s.role==='co').length;if(co<C.ROLE.co.max&&C.own().length/(co+1)>6&&g.money>reserve()*2){const m=(g.market||[]).filter(s=>s.role==='co').sort((a,b)=>Math.max(...Object.values(b.sk))-Math.max(...Object.values(a.sk)))[0];if(m){try{C.hireStaff(m.sid);}catch(e){}}}
+ const co=g.staff.filter(s=>s.role==='co').length;if(co<C.ROLE.co.max&&C.own().length/(co+1)>6&&g.money>reserve()*2){const m=(g.market||[]).filter(s=>s.role==='co').sort((a,b)=>Math.max(...Object.values(b.sk))-Math.max(...Object.values(a.sk)))[0];if(m){try{/* v492 決まってから迎える */if(C.coOffer&&!(m.coSt&&m.coSt.t==='ok')){if(!(m.coSt&&m.coSt.t==='w'))C.coOffer(m.sid,1);}else C.hireStaff(m.sid);}catch(e){}}}
 }
 function smartBasho(){const g=G();const b=g.bld||{};
  if(C.bdBuy&&!b.pj&&!b.cx){for(const o of ['nr','nt','ng']){const c={nr:200000,nt:100000,ng:50000}[o];if(g.money>c+reserve()*3){try{C.bdBuy(o,1);}catch(e){}break;}}}
