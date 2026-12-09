@@ -30,7 +30,7 @@
 4. ダルマさんに本体と引き継ぎ資料のファイルも送る。
 
 ## ダルマさんが「ログを見て」と言ったとき(v354〜)
-ゲームの 設定 →「不具合の報告」→「GitHub に送る」で、報告(と保存データ)が `reports` 枝の `reports/日時_v版.txt`(`_save.txt`)に入る。リポジトリ直下で `python3 sumo_manager/tools/readlog.py`(新しい 1 件。`3` で 3 件)。保存データは `/tmp/sumo_report_save.json` に戻る(ゲームの localStorage の保存キーに入れれば同じ場面を開ける)。鍵に sumo の書き込み許可がないときは非公開の Gist に入り、番号をもらって `python3 sumo_manager/tools/readlog.py gist 番号`。
+ゲームの 設定 →「不具合の報告」→「GitHub に送る」で、報告(と保存データ)が `reports` 枝の `reports/日時_v版.txt`(`_save.txt`)に入る。リポジトリ直下で `python3 sumo_manager/tools/readlog.py`(新しい 1 件。`3` で 3 件)。保存データは `/tmp/sumo_report_save.json` に戻る(ゲームの localStorage の保存キーに入れれば同じ場面を開ける)。鍵に sumo の書き込み許可がないときは非公開の Gist に入る(v501 から番号は画面に出さない。どの iPad からも同じ Gist。番号はプロジェクトの資料「claude/00_再開手順.md」にあり、公開の場所には書かない)。読むときは `python3 sumo_manager/tools/readlog.py gist 番号`(この作業場所から Gist につながらないときは読めないので、ダルマさんに「記録をコピー」で貼ってもらう)。
 
 ## GitHub に上げられないとき(新しいチャットでよく起きる)
 1. まず `mcp__claude-code-remote__add_repo`(owner `mk70dog`、repo `sumo`、**access は `push`**)。読むだけ(read)で追加すると push できない。
