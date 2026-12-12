@@ -1,4 +1,5 @@
 # ダルマさんが「ログを見て」と言ったとき:GitHub の reports 枝から、いちばん新しい不具合の報告を読む(v354〜)。
+# v508〜:ゲームの「システムログ → Claude」から、コメント・記録・スクリーンショット(_shot.jpg → /tmp/sumo_report_shot_*.jpg)・保存データが届く。
 # usage: python3 sumo_manager/tools/readlog.py [件数=1]     (リポジトリ直下で)
 #   報告を表示し、保存データ(_save.txt)があれば /tmp/sumo_report_save.json に戻して書き出す(ゲームで読み込める saveStr の中身)。
 # Gist に送られたとき(鍵に sumo への書き込みの許可がないとき)は、ダルマさんから番号をもらって:
@@ -33,3 +34,10 @@ for k in reps:
             o=json.loads(body); body=o.get('s',body) if isinstance(o,dict) and 's' in o else body
         except Exception: pass
         open(out,'w').write(body);print('保存データ →',out,len(body),'文字')
+    # v508:スクリーンショット(_shot.jpg)があれば /tmp に書き出す(Read で見る)
+    jk=k[:-4]+'_shot.jpg'
+    if not (len(sys.argv)>2 and sys.argv[1]=='gist'):
+        if jk in sh('git ls-tree --name-only origin/reports reports/').split():
+            out='/tmp/sumo_report_shot_'+os.path.basename(k)[:-4]+'.jpg'
+            data=subprocess.run('git show origin/reports:'+jk,shell=True,capture_output=True).stdout
+            open(out,'wb').write(data);print('スクリーンショット →',out,len(data),'バイト')
