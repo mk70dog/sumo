@@ -1,0 +1,63 @@
+# 部屋付き親方(部屋を持たない年寄)58 人の現役時代の取り口。v513(2026-12-18)
+# 形:元の四股名|取り口(押=押し相撲・四=四つ相撲・技=技能派)|根拠
+# 出典:英語版 Wikipedia の各力士の Fighting style(協会のプロフィールの得意・決まり手)。
+#   Wikipedia に書かれていない 6 人(小城錦・大善・金開山・大竜・富士乃真)は maezumou.com の決まり手の回数(寄り切りが最多 → 四)。
+#   技:智乃花・石浦は四つだが、いちばん多い決まり手が下手投げなので技能派にした(分け方は推定)。
+朝乃若|押|en.wikipedia Asanowaka:押し出しが最多の押し相撲
+小城錦|四|maezumou.com:寄り切り 199・押し出し 54
+五城楼|押|en.wikipedia Gojoro:押し出し・はたき込み・突き出し
+起利錦|四|en.wikipedia Kirinishiki:寄り・吊り
+大碇|押|en.wikipedia Oikari:突き押し
+琴稲妻|四|en.wikipedia Kotoinazuma:右四つ・寄り切り
+普天王|四|en.wikipedia Futeno:左四つ・寄り切り約 6 割
+旭里|四|en.wikipedia Asahisato:右四つ・上手投げ
+高見盛|四|en.wikipedia Takamisakari:右四つ・寄り切り
+武雄山|押|en.wikipedia Buyuzan:押し出し
+智乃花|技|en.wikipedia Tomonohana:右四つ・下手投げが最多
+出島|押|en.wikipedia Dejima_Takeharu:突き押し
+土佐ノ海|押|en.wikipedia Tosanoumi:押し相撲
+敷島|四|en.wikipedia Shikishima_Katsumori:左四つ・寄り切り
+誉富士|押|en.wikipedia Homarefuji:押し出し 6 割
+栃煌山|四|en.wikipedia Tochiozan:右四つ・寄り切り
+大善|四|maezumou.com:寄り切り 186・押し出し 136
+栃乃花|四|en.wikipedia Tochinohana:右四つ・寄り切り
+金開山|四|maezumou.com:寄り切り 201・押し出し 38
+皇司|四|en.wikipedia Otsukasa:寄り切りが最多
+栃乃洋|四|en.wikipedia Tochinonada:左四つ・寄り切り
+里山|四|en.wikipedia Satoyama_Kosaku(協会のプロフィール):四つ
+栃栄|押|en.wikipedia Tochisakae:押し出し
+若荒雄|押|en.wikipedia Wakakoyu:押し出し・突き出し
+北太樹|四|en.wikipedia Kitataiki:左四つ・寄り切り
+豊響|押|en.wikipedia Toyohibiki:押し出し
+蒼樹山|押|en.wikipedia Aogiyama:押し相撲
+北勝力|押|en.wikipedia Hokutoriki:押し・張り
+玉力道|四|en.wikipedia Tamarikido:もろ差し・寄り切り
+岩木山|四|en.wikipedia Iwakiyama:左四つ・寄り切り
+武州山|四|en.wikipedia Bushuyama:左四つ・寄り切り
+勢|四|en.wikipedia Ikioi_Shota:右四つ・寄り切り
+魁聖|四|en.wikipedia Kaisei:右四つ・寄り切り
+隠岐の海|四|en.wikipedia Okinoumi_Ayumi:右四つ・寄り切り
+石浦|技|en.wikipedia Ishiura_Masakatsu:右四つ・下手投げが最多
+琴勇輝|押|en.wikipedia Kotoyuki:突き押し・押し出しが約半分
+千代の国|押|en.wikipedia Chiyonokuni:突き押し
+琴恵光|四|en.wikipedia Kotoeko:右四つ
+妙義龍|押|en.wikipedia Myogiryu:押し相撲
+碧山|押|en.wikipedia Aoiyama:突き押し・はたき込み
+徳勝龍|押|en.wikipedia Tokushoryu:突き押し
+北勝富士|押|en.wikipedia Hokutofuji:押し出しが約半分
+宝富士|四|en.wikipedia Takarafuji:左四つ・寄り切り
+遠藤|四|en.wikipedia Endo_Shota:左四つ・寄り切り
+千代鳳|押|en.wikipedia Chiyootori:突き押し
+寶智山|四|en.wikipedia Hochiyama:右四つ・寄り切り
+翔天狼|押|en.wikipedia Shotenro:押し出し
+薩洲洋|押|en.wikipedia Sasshunada:押し出し・はたき込み 6 割
+高望山|押|en.wikipedia Koboyama:突き押し(もろ差しも得意)
+多賀竜|四|en.wikipedia Tagaryu:右四つ・寄り切り約 4 割
+栃司|押|en.wikipedia Tochitsukasa:押し出し・突き落とし
+霧島|四|en.wikipedia Kirishima_Kazuhiro:左四つ・寄り切り
+太寿山|四|en.wikipedia Daijuyama:右四つ・寄り切り約半分
+旭富士|四|en.wikipedia Asahifuji_Seiya:右四つ・寄り切り
+大竜|四|maezumou.com:寄り切り 142・押し出し 26
+富士乃真|四|maezumou.com:寄り切り 83・寄り倒し 16
+琴椿|押|en.wikipedia Kototsubaki:突き押し
+隆三杉|押|en.wikipedia Takamisugi:押し出しが約半分
